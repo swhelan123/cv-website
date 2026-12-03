@@ -580,6 +580,7 @@ section { position: relative; z-index: 2; }
 .projects-grid.in .project-card:nth-child(11) { transition-delay: 800ms; }
 .projects-grid.in .project-card:nth-child(12) { transition-delay: 880ms; }
 .projects-grid.in .project-card:nth-child(13) { transition-delay: 960ms; }
+.projects-grid.in .project-card:nth-child(14) { transition-delay: 1040ms; }
 .project-card:hover { background: var(--paper-2); }
 
 /* Dithered BMS board behind the projects heading */

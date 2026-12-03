@@ -27,7 +27,7 @@ const SYSTEMS = [
     bodies: [
       { name: 'ucdfs-prod', primary: true, desc: 'The team platform in production at ucdfs.shane-whelan.ie.', link: 'https://github.com/swhelan123/ucdfs', linkText: 'Source' },
       { name: 'ucdfs-stage', desc: 'Staging. Tagged builds land here before an approval-gated release.' },
-      { name: 'ucdfs-live', desc: 'Live telemetry relay: Teensy to Android bridge to driver dash and trackside.' },
+      { name: 'ucdfs-live', desc: 'Live telemetry relay: Teensy to Android bridge to driver dash and trackside.', link: 'https://github.com/swhelan123/ucdfs-live', linkText: 'Source' },
     ],
   },
   {

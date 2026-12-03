@@ -25,6 +25,40 @@
     );
   }
 
+  // ——— Announcement bar (dismissal remembered per release) ———
+  const announce = document.getElementById('announce');
+  const ANNOUNCE_KEY = 'announce-dismissed:soundconnect-0.2.0';
+  if (announce) {
+    let dismissed = false;
+    try { dismissed = localStorage.getItem(ANNOUNCE_KEY) === '1'; } catch (_) {}
+    if (dismissed) announce.hidden = true;
+    document.getElementById('announceClose')?.addEventListener('click', () => {
+      announce.hidden = true;
+      try { localStorage.setItem(ANNOUNCE_KEY, '1'); } catch (_) {}
+    });
+  }
+
+  // ——— Project filters ———
+  const chips = document.querySelectorAll('.project-filters .chip');
+  const cards = document.querySelectorAll('.projects-grid .project-card');
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    const f = chip.dataset.filter;
+    chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+    cards.forEach(card => {
+      card.hidden = f !== 'all' && !card.dataset.cat.split(' ').includes(f);
+    });
+  }));
+
+  // ——— FSUK 2027 countdown (date is provisional) ———
+  const countdown = document.getElementById('fsukCountdown');
+  if (countdown) {
+    const fsuk = new Date(2027, 6, 13);
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const days = Math.round((fsuk - today) / 86400000);
+    if (days > 0) countdown.textContent = `${days} days to go · 13 July (provisional)`;
+    else countdown.closest('div')?.remove();
+  }
+
   // ——— Scroll reveal ———
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(e => {

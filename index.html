@@ -23,7 +23,7 @@
   <link rel="manifest"         href="site.webmanifest" />
   <meta name="theme-color"     content="#0a3d2e" />
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261203k" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261203l" />
 </head>
 <body>
 
@@ -167,6 +167,7 @@
           <li><strong>Electrical Captain</strong> (Jan 2026 – Present, formerly Powertrain Captain): lead a division of 19 engineers, renamed from Powertrain to Electrical for the 2026/27 season.</li>
           <li>Led the division through FSUK 2026 at Silverstone: the team finished 29th overall and was the top Republic of Ireland entry, taking 5 scrutineering stickers, 4 of them for the first time in the team's history.</li>
           <li>Brought up our custom battery management system (STM32F303, LTC6812 over isoSPI, 75S7P accumulator) on real hardware, building on a teammate's original firmware: fixed the bootloader so the board could boot and update over USB, fixed the isoSPI driver until cell readings matched a multimeter to within 5&nbsp;mV, and made the fault and output logic safe for the car.</li>
+          <li>When the car's Nextion dash was fried, built <a href="https://github.com/swhelan123/ucdfs-live" target="_blank" rel="noopener">UCDFS Live</a> to replace it for in-house testing: Teensy telemetry over WebUSB to an Android bridge, relayed to an iPhone driver dash and trackside views with laps, a pack heatmap and replay.</li>
           <li>Added charger control over CAN (Elcon CC/CV, switching the bus to the charger's protocol when one is plugged in), a datasheet-based open-wire check, and support for 60- and 75-cell packs from a single firmware image.</li>
           <li><strong>Powertrain Vice Captain</strong> (Sep 2025 – Jan 2026): supported the captain on division decisions and project management, tracking progress and deadlines across the powertrain build.</li>
           <li><strong>Software Engineer, VCU</strong> (Oct 2024 – Sep 2025): wrote the Vehicle Control Unit firmware in C++ on an Arduino Due, controlling a Bamocar D3 and Emrax 208 motor over CAN with torque mapping, regenerative braking and battery current limit handling.</li>
@@ -239,8 +240,8 @@
     </div>
 
     <div class="project-filters reveal" role="group" aria-label="Filter projects">
-      <button type="button" class="chip" data-filter="all" aria-pressed="true">All <span>13</span></button>
-      <button type="button" class="chip" data-filter="fs" aria-pressed="false">Formula Student <span>3</span></button>
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">All <span>14</span></button>
+      <button type="button" class="chip" data-filter="fs" aria-pressed="false">Formula Student <span>4</span></button>
       <button type="button" class="chip" data-filter="systems" aria-pressed="false">Systems &amp; infra <span>4</span></button>
       <button type="button" class="chip" data-filter="data" aria-pressed="false">Data &amp; ML <span>4</span></button>
       <button type="button" class="chip" data-filter="apps" aria-pressed="false">Apps <span>3</span></button>
@@ -280,6 +281,22 @@
         </div>
       </a>
 
+      <a class="project-card" data-cat="fs" href="https://github.com/swhelan123/ucdfs-live" target="_blank" rel="noopener">
+        <div class="project-img-wrap">
+          <img src="assets/images/projects/ucdfs-live.jpg" alt="UCDFS Live: the trackside view with live tiles, track map and laps, and the iPhone driver dash" loading="lazy" />
+          <span class="project-ribbon">Built after the dash fried</span>
+        </div>
+        <div class="project-body">
+          <div class="project-top">
+            <span class="project-num">03</span>
+            <div class="project-tags"><span>JavaScript</span><span>WebUSB</span><span>WebSockets</span><span>Node.js</span><span>GPS</span></div>
+          </div>
+          <div class="project-title-row"><h3 class="project-name">UCDFS Live Telemetry</h3><span class="project-year">2026</span></div>
+          <p class="project-desc">Live telemetry for in-house drive tests, built when the team's dash got fried. The Teensy streams over WebUSB to an Android bridge, through a relay on my home server, to an iPhone driver dash (lap delta, torque bar, pit messages that beep the car) and trackside views with a track map, laps and sectors, a whole-pack heatmap and video-synced replay.</p>
+          <span class="project-cta">View on GitHub</span>
+        </div>
+      </a>
+
       <a class="project-card" data-cat="fs systems" href="https://github.com/swhelan123/ucdfs" target="_blank" rel="noopener">
         <div class="project-img-wrap">
           <img src="assets/images/projects/platform.jpg" alt="The UCDFS Team Platform: its apps, the dashboard with the FSUK countdown, and a build flowchart" loading="lazy" />
@@ -287,7 +304,7 @@
         </div>
         <div class="project-body">
           <div class="project-top">
-            <span class="project-num">03</span>
+            <span class="project-num">04</span>
             <div class="project-tags"><span>FastAPI</span><span>Supabase</span><span>WebSockets</span><span>Docker</span><span>CI/CD</span></div>
           </div>
           <div class="project-title-row"><h3 class="project-name">UCDFS Team Platform</h3><span class="project-year">2026 –</span></div>
@@ -303,7 +320,7 @@
         </div>
         <div class="project-body">
           <div class="project-top">
-            <span class="project-num">04</span>
+            <span class="project-num">05</span>
             <div class="project-tags"><span>CUDA</span><span>C++</span><span>OpenMP</span><span>HPC</span></div>
           </div>
           <div class="project-title-row"><h3 class="project-name">Hybrid CPU-GPU Shortest Paths</h3><span class="project-year">2026 – 27</span></div>
@@ -319,7 +336,7 @@
         </div>
         <div class="project-body">
           <div class="project-top">
-            <span class="project-num">05</span>
+            <span class="project-num">06</span>
             <div class="project-tags"><span>Swift</span><span>SwiftUI</span><span>AppKit</span><span>Bluetooth</span></div>
           </div>
           <div class="project-title-row"><h3 class="project-name">SoundConnect for macOS</h3><span class="project-year">2026</span></div>
@@ -337,7 +354,7 @@
         </div>
         <div class="project-body">
           <div class="project-top">
-            <span class="project-num">06</span>
+            <span class="project-num">07</span>
             <div class="project-tags"><span>Linux</span><span>Docker</span><span>nginx</span><span>GitHub Actions</span></div>
           </div>
           <div class="project-title-row"><h3 class="project-name">Home Server</h3><span class="project-year">Ongoing</span></div>
@@ -353,7 +370,7 @@
         </div>
         <div class="project-body">
           <div class="project-top">
-            <span class="project-num">07</span>
+            <span class="project-num">08</span>
             <div class="project-tags"><span>Python</span><span>MapReduce</span><span>MySQL</span><span>Hadoop</span></div>
           </div>
           <div class="project-title-row"><h3 class="project-name">S&amp;P 500 Big Data Analysis</h3><span class="project-year">2026</span></div>
@@ -369,7 +386,7 @@
         </div>
         <div class="project-body">
           <div class="project-top">
-            <span class="project-num">08</span>
+            <span class="project-num">09</span>
             <div class="project-tags"><span>Python</span><span>FastF1</span><span>statsmodels</span><span>pandas</span></div>
           </div>
           <div class="project-title-row"><h3 class="project-name">When Does Qualifying Matter in F1?</h3><span class="project-year">2026</span></div>
@@ -385,7 +402,7 @@
         </div>
         <div class="project-body">
           <div class="project-top">
-            <span class="project-num">09</span>
+            <span class="project-num">10</span>
             <div class="project-tags"><span>Python</span><span>Streamlit</span><span>Plotly</span></div>
           </div>
           <div class="project-title-row"><h3 class="project-name">Lichess Insights</h3><span class="project-year">2026</span></div>
@@ -401,7 +418,7 @@
         </div>
         <div class="project-body">
           <div class="project-top">
-            <span class="project-num">10</span>
+            <span class="project-num">11</span>
             <div class="project-tags"><span>Python</span><span>LightGBM</span><span>PuLP</span><span>FastF1</span><span>GH Actions</span></div>
           </div>
           <div class="project-title-row"><h3 class="project-name">F1 Fantasy Predictor</h3><span class="project-year">2026</span></div>
@@ -417,7 +434,7 @@
         </div>
         <div class="project-body">
           <div class="project-top">
-            <span class="project-num">11</span>
+            <span class="project-num">12</span>
             <div class="project-tags"><span>Java</span><span>Open Source</span><span>APNs</span></div>
           </div>
           <div class="project-title-row"><h3 class="project-name">apns-http2 (CleverTap)</h3><span class="project-year">2025</span></div>
@@ -433,7 +450,7 @@
         </div>
         <div class="project-body">
           <div class="project-top">
-            <span class="project-num">12</span>
+            <span class="project-num">13</span>
             <div class="project-tags"><span>Firebase</span><span>JavaScript</span><span>LLM APIs</span></div>
           </div>
           <div class="project-title-row"><h3 class="project-name">SmartCert</h3><span class="project-year">2025 – 26</span></div>
@@ -448,7 +465,7 @@
         </div>
         <div class="project-body">
           <div class="project-top">
-            <span class="project-num">13</span>
+            <span class="project-num">14</span>
             <div class="project-tags"><span>Python</span><span>Gemini API</span><span>macOS</span></div>
           </div>
           <div class="project-title-row"><h3 class="project-name">Clipper</h3><span class="project-year">2025</span></div>
@@ -666,6 +683,6 @@
   </div>
 </footer>
 
-<script src="assets/js/script.js?v=20261203k"></script>
+<script src="assets/js/script.js?v=20261203l"></script>
 </body>
 </html>

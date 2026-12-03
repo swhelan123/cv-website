@@ -6,13 +6,16 @@
   <title>Shane Whelan | Software Engineer</title>
   <meta name="description" content="Portfolio of Shane Whelan, Electrical Captain at UCD Formula Student, final-year Computer Science (Data Science &amp; AI) student at UCD, and former Software Engineer Intern at Twilio." />
   <meta name="author" content="Shane Whelan" />
-  <link rel="canonical" href="https://swhelan123.github.io/" />
+  <link rel="canonical" href="https://shane-whelan.ie/" />
 
   <meta property="og:type"        content="website" />
-  <meta property="og:url"         content="https://swhelan123.github.io/" />
+  <meta property="og:url"         content="https://shane-whelan.ie/" />
   <meta property="og:title"       content="Shane Whelan | Software Engineer" />
   <meta property="og:description" content="Electrical Captain at UCD Formula Student. Final-year CS (Data Science &amp; AI) at UCD. Embedded firmware, BMS and VCU software, full-stack tools." />
-  <meta property="og:image"       content="https://swhelan123.github.io/assets/images/shane.png" />
+  <meta property="og:image"       content="https://shane-whelan.ie/assets/images/og-image.jpg" />
+  <meta property="og:image:width"  content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card"        content="summary_large_image" />
 
   <link rel="icon"             href="assets/images/favicon.ico" sizes="any" />
   <link rel="icon"             type="image/svg+xml" href="assets/images/favicon.svg" />
@@ -20,12 +23,20 @@
   <link rel="manifest"         href="site.webmanifest" />
   <meta name="theme-color"     content="#0a3d2e" />
 
-  <link rel="stylesheet" href="assets/css/styles.css" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261203k" />
 </head>
 <body>
 
 <!-- ===================== NAV ===================== -->
 <nav id="nav">
+  <div class="announce" id="announce">
+    <a href="https://github.com/swhelan123/soundconnect-mac/releases/latest" target="_blank" rel="noopener">
+      <span class="announce-tag">New</span>
+      SoundConnect for macOS v0.2.0: Sony headphone controls in your menu bar
+      <span class="announce-arrow" aria-hidden="true">→</span>
+    </a>
+    <button type="button" class="announce-close" id="announceClose" aria-label="Dismiss announcement">×</button>
+  </div>
   <div class="nav-inner">
     <a href="#" class="brand">Shane Whelan</a>
     <div class="nav-links" id="navLinks">
@@ -63,10 +74,13 @@
         </a>
       </div>
     </div>
-    <div class="hero-photo">
-      <img src="assets/images/shane.png" alt="Shane Whelan" />
-    </div>
+    <figure class="hero-photo">
+      <span class="tape" aria-hidden="true"></span>
+      <img src="assets/images/shane-hero.jpg" alt="Shane Whelan" width="720" height="720" />
+      <figcaption>Dublin, Ireland</figcaption>
+    </figure>
   </div>
+  <div class="hero-art" aria-hidden="true"></div>
 </header>
 
 <!-- ===================== STATS STRIP ===================== -->
@@ -111,10 +125,23 @@
       <span class="section-num">01 / About</span>
       <h2 class="section-title">Building things<br>with <em>purpose</em>.</h2>
     </div>
-    <div class="about-grid reveal">
+    <div class="about-layout reveal">
+    <div class="about-grid">
       <p>I'm Electrical Captain at UCD Formula Student, leading a division of 19 engineers, and still the team's lead programmer: the battery management system, the vehicle control unit, and the CAN network that ties them together. I was the first Computer Science student on the team. The intersection of software and physical systems is where I'm most at home.</p>
       <p>Across the 2026 season I moved our VCU onto the Teensy 4.1 platform, brought our custom STM32 battery management system up on real hardware, and built the internal platform the team now runs on. We took E135 to FSUK 2026 at Silverstone and finished 29th overall as the top Republic of Ireland team, clearing five scrutineering stickers — four of them a first for UCD.</p>
       <p>Alongside that I'm a final-year Computer Science (Data Science &amp; AI) student at UCD, holding a 3.97&thinsp;/&thinsp;4.20 GPA, First Class Honours. I spent the summer of 2025 as a Software Engineer Intern at Twilio in Dublin, working on high-throughput APNs messaging infrastructure in Java.</p>
+    </div>
+    <aside class="glance" aria-label="At a glance">
+      <span class="glance-title">At a glance</span>
+      <dl>
+        <div><dt>Now</dt><dd>Electrical Captain<span>UCD Formula Student</span></dd></div>
+        <div><dt>Previously</dt><dd>Software Engineer Intern<span>Twilio, Dublin</span></dd></div>
+        <div><dt>Studying</dt><dd>BSc Computer Science, DS &amp; AI<span>UCD · 3.97 / 4.20 GPA · 2027</span></dd></div>
+        <div><dt>Building</dt><dd>Hybrid CPU-GPU shortest paths<span>Final year project</span></dd></div>
+        <div><dt>Next</dt><dd>FSUK 2027, Silverstone<span id="fsukCountdown">July 2027 (provisional)</span></dd></div>
+        <div><dt>Leaving Cert</dt><dd>625 / 625<span>Coláiste Phádraig CBS, Lucan</span></dd></div>
+      </dl>
+    </aside>
     </div>
   </div>
 </section>
@@ -128,9 +155,10 @@
     </div>
 
     <div class="exp-featured reveal">
-      <div class="exp-card">
+      <div class="exp-card has-media">
+        <div class="exp-main">
         <div class="exp-card-header">
-          <span class="exp-company">UCD Formula Student</span>
+          <span class="exp-company">UCD Formula Student <span class="pill pill-live">Current</span></span>
           <span class="exp-date">Oct 2024 – Present</span>
         </div>
         <h3 class="exp-role">Electrical Captain</h3>
@@ -147,11 +175,29 @@
         <div class="exp-tags">
           <span>C</span><span>C++</span><span>STM32</span><span>Teensy 4.1</span><span>CAN Bus</span><span>isoSPI</span><span>Python</span><span>PyQt6</span><span>Leadership</span><span>FSUK</span>
         </div>
+        </div>
+        <div class="exp-media" aria-label="Photos from UCD Formula Student">
+          <figure class="snap snap-a">
+            <span class="tape" aria-hidden="true"></span>
+            <img src="assets/images/fsuk2026/team.jpg" alt="The UCD Formula Student team with the car and an Irish flag outside garage 22 at Silverstone, FSUK 2026" loading="lazy" />
+            <figcaption>The team · FSUK 2026</figcaption>
+          </figure>
+          <figure class="snap snap-b">
+            <span class="tape" aria-hidden="true"></span>
+            <img src="assets/images/fsuk2026/shane-in-car.jpg" alt="Shane sitting in the UCDFS car under the Silverstone gantry" loading="lazy" />
+            <figcaption>Silverstone pit lane</figcaption>
+          </figure>
+          <figure class="snap snap-c">
+            <span class="tape" aria-hidden="true"></span>
+            <img src="assets/images/fsuk2026/tilt-test.jpg" alt="The UCDFS car on the tilt table during FSUK 2026 scrutineering" loading="lazy" />
+            <figcaption>Tilt test</figcaption>
+          </figure>
+        </div>
       </div>
 
       <div class="exp-card">
         <div class="exp-card-header">
-          <span class="exp-company">Twilio</span>
+          <span class="exp-company">Twilio <span class="pill">Internship</span></span>
           <span class="exp-date">June – Aug 2025</span>
         </div>
         <h3 class="exp-role">Software Engineer Intern</h3>
@@ -184,163 +230,228 @@
 </section>
 
 <!-- ===================== PROJECTS ===================== -->
-<section id="projects" class="section-pad">
+<section id="projects" class="section-pad projects-section">
+  <div class="projects-art" aria-hidden="true"></div>
   <div class="section-inner">
     <div class="section-head reveal">
       <span class="section-num">03 / Projects</span>
       <h2 class="section-title">Things I've<br><em>built</em>.</h2>
     </div>
 
+    <div class="project-filters reveal" role="group" aria-label="Filter projects">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">All <span>13</span></button>
+      <button type="button" class="chip" data-filter="fs" aria-pressed="false">Formula Student <span>3</span></button>
+      <button type="button" class="chip" data-filter="systems" aria-pressed="false">Systems &amp; infra <span>4</span></button>
+      <button type="button" class="chip" data-filter="data" aria-pressed="false">Data &amp; ML <span>4</span></button>
+      <button type="button" class="chip" data-filter="apps" aria-pressed="false">Apps <span>3</span></button>
+    </div>
+
     <div class="projects-grid reveal">
 
-      <a class="project-card" href="https://github.com/UCDFS/TEENSY" target="_blank" rel="noopener">
+      <a class="project-card" data-cat="fs" href="https://github.com/UCDFS/TEENSY" target="_blank" rel="noopener">
         <div class="project-img-wrap">
-          <img src="assets/images/projects/ucdfs.jpg" alt="UCD Formula Student electric race car" loading="lazy" />
+          <img src="assets/images/projects/vcu.jpg" alt="The UCDFS electric race car in the Silverstone pit lane at FSUK 2026" loading="lazy" />
+          <span class="project-ribbon">FSUK 2026 · Silverstone</span>
         </div>
         <div class="project-body">
           <div class="project-top">
             <span class="project-num">01</span>
             <div class="project-tags"><span>C++</span><span>Teensy 4.1</span><span>CAN Bus</span><span>PlatformIO</span></div>
           </div>
-          <h3 class="project-name">Formula Student VCU</h3>
+          <div class="project-title-row"><h3 class="project-name">Formula Student VCU</h3><span class="project-year">2025 – 26</span></div>
           <p class="project-desc">Vehicle control unit firmware for E135, the UCDFS electric race car designed and built for the 2026 season. Rebuilt on the Teensy 4.1: pedal and brake plausibility, Bamocar D3 motor control, BMS integration, logging, and a Nextion HMI dashboard.</p>
           <span class="project-cta">View on GitHub</span>
         </div>
       </a>
 
-      <a class="project-card" href="https://github.com/swhelan123/BMS_Firmware" target="_blank" rel="noopener">
-        <div class="project-img-wrap project-img-mark"><span>BMS</span></div>
+      <a class="project-card" data-cat="fs" href="https://github.com/swhelan123/BMS_Firmware" target="_blank" rel="noopener">
+        <div class="project-img-wrap">
+          <img src="assets/images/projects/bms.jpg" alt="KiCad render of the UCDFS battery management system board" loading="lazy" />
+          <span class="project-ribbon">Real hardware</span>
+        </div>
         <div class="project-body">
           <div class="project-top">
             <span class="project-num">02</span>
             <div class="project-tags"><span>C</span><span>STM32</span><span>isoSPI</span><span>CAN Bus</span></div>
           </div>
-          <h3 class="project-name">STM32 Battery Management System</h3>
+          <div class="project-title-row"><h3 class="project-name">STM32 Battery Management System</h3><span class="project-year">2026</span></div>
           <p class="project-desc">Hardware bring-up of UCDFS's custom BMS on an STM32F303, building on a teammate's original firmware: bootloader and isoSPI fixes, Elcon charger control over CAN, open-wire detection, and 60/75-cell pack support from one image.</p>
           <span class="project-cta">View on GitHub</span>
         </div>
       </a>
 
-      <a class="project-card" href="https://ucdfs.shane-whelan.ie" target="_blank" rel="noopener">
-        <div class="project-img-wrap project-img-mark"><span>UCDFS</span></div>
+      <a class="project-card" data-cat="fs systems" href="https://github.com/swhelan123/ucdfs" target="_blank" rel="noopener">
+        <div class="project-img-wrap">
+          <img src="assets/images/projects/platform.jpg" alt="The UCDFS Team Platform: its apps, the dashboard with the FSUK countdown, and a build flowchart" loading="lazy" />
+          <span class="project-ribbon">In production</span>
+        </div>
         <div class="project-body">
           <div class="project-top">
             <span class="project-num">03</span>
             <div class="project-tags"><span>FastAPI</span><span>Supabase</span><span>WebSockets</span><span>Docker</span><span>CI/CD</span></div>
           </div>
-          <h3 class="project-name">UCDFS Team Platform</h3>
-          <p class="project-desc">The internal platform UCD Formula Student runs on: attendance, meetings, purchase requests, org chart and role-based admin over Postgres row-level security. A real-time WebSocket manufacturing planner tracked the powertrain build to 89%. Self-hosted, with staged CI/CD and one-command rollback.</p>
-          <span class="project-cta">View Live</span>
+          <div class="project-title-row"><h3 class="project-name">UCDFS Team Platform</h3><span class="project-year">2026 –</span></div>
+          <p class="project-desc">The internal platform UCD Formula Student runs on: a dashboard and a dozen apps for attendance, meetings, purchase requests, team profiles, the org chart, a work tracker and a glossary, with role-based admin over Postgres row-level security. Its real-time WebSocket flowcharts tracked last season's powertrain build to 91%. Self-hosted, with staged CI/CD and one-command rollback.</p>
+          <span class="project-cta">View on GitHub</span>
         </div>
       </a>
 
-      <div class="project-card">
-        <div class="project-img-wrap project-img-mark"><span>~/srv</span></div>
+      <a class="project-card" data-cat="systems" href="https://github.com/swhelan123/hybrid-sssp" target="_blank" rel="noopener">
+        <div class="project-img-wrap">
+          <img src="assets/images/projects/sssp.jpg" alt="A graph split between CPU and GPU, with a shortest-path tree highlighted" loading="lazy" />
+          <span class="project-ribbon">In progress</span>
+        </div>
         <div class="project-body">
           <div class="project-top">
             <span class="project-num">04</span>
-            <div class="project-tags"><span>Linux</span><span>Docker</span><span>GitHub Actions</span><span>GitLab CI</span></div>
+            <div class="project-tags"><span>CUDA</span><span>C++</span><span>OpenMP</span><span>HPC</span></div>
           </div>
-          <h3 class="project-name">Home Server</h3>
-          <p class="project-desc">A Linux home server running ~20 Docker containers, including the UCDFS Team Platform in production, with self-hosted CI runners for GitHub Actions and GitLab.</p>
+          <div class="project-title-row"><h3 class="project-name">Hybrid CPU-GPU Shortest Paths</h3><span class="project-year">2026 – 27</span></div>
+          <p class="project-desc">Final year project at UCD, in progress. Parallel single-source shortest path on multicore CPUs (OpenMP) and Nvidia GPUs (CUDA), combined in a heterogeneous version that splits the graph between devices by their measured speed in edges per second. Benchmarked on UCD's heterogeneous server against the GAP Benchmark Suite.</p>
+          <span class="project-cta">View on GitHub</span>
         </div>
-      </div>
+      </a>
 
-      <a class="project-card" href="https://github.com/swhelan123/comp30770-big-data-project" target="_blank" rel="noopener">
+      <a class="project-card" data-cat="apps" href="https://github.com/swhelan123/soundconnect-mac" target="_blank" rel="noopener">
         <div class="project-img-wrap">
-          <img src="assets/images/bigdata_graph.png" alt="S&P 500 Big Data Analysis chart preview" loading="lazy" />
+          <img src="assets/images/projects/soundconnect.jpg" alt="SoundConnect settings window showing the 10-band equaliser" loading="lazy" />
+          <span class="project-ribbon">v0.2.0 released</span>
         </div>
         <div class="project-body">
           <div class="project-top">
             <span class="project-num">05</span>
+            <div class="project-tags"><span>Swift</span><span>SwiftUI</span><span>AppKit</span><span>Bluetooth</span></div>
+          </div>
+          <div class="project-title-row"><h3 class="project-name">SoundConnect for macOS</h3><span class="project-year">2026</span></div>
+          <p class="project-desc">Native menu bar app for Sony headphones over Bluetooth RFCOMM: noise control, 10-band EQ and multipoint, plus things Sony's app lacks: Harman target correction, a hearing test, blind A/B EQ tuning, sound exposure tracking and a learned battery forecast.</p>
+          <span class="project-cta">View on GitHub</span>
+        </div>
+      </a>
+
+      <div class="project-card is-launch" data-cat="systems" data-fleet-launch role="button" tabindex="0" aria-label="Home Server: fly through the containers running on it (interactive 3D tour)">
+        <div class="project-img-wrap">
+          <img src="assets/images/projects/homeserver.jpg" alt="Terminal showing a grid of Docker containers on the home server" loading="lazy" />
+          <span class="launch-warp" aria-hidden="true"></span>
+          <span class="project-ribbon">35+ containers</span>
+          <span class="launch-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>Fly through it</span>
+        </div>
+        <div class="project-body">
+          <div class="project-top">
+            <span class="project-num">06</span>
+            <div class="project-tags"><span>Linux</span><span>Docker</span><span>nginx</span><span>GitHub Actions</span></div>
+          </div>
+          <div class="project-title-row"><h3 class="project-name">Home Server</h3><span class="project-year">Ongoing</span></div>
+          <p class="project-desc">An old ASUS laptop (Celeron N4020, 4&nbsp;GB) running 35+ Docker containers behind nginx: the UCDFS platform and its live car-telemetry relay, Overleaf, Nextcloud, AI tools, and a self-hosted GitHub Actions runner that deploys the team platform.</p>
+          <span class="project-cta">Board the ship</span>
+        </div>
+      </div>
+
+      <a class="project-card" data-cat="data" href="https://github.com/swhelan123/comp30770-big-data-project" target="_blank" rel="noopener">
+        <div class="project-img-wrap">
+          <img src="assets/images/bigdata_graph.png" alt="S&P 500 Big Data Analysis chart preview" loading="lazy" />
+          <span class="project-ribbon">56.7M rows</span>
+        </div>
+        <div class="project-body">
+          <div class="project-top">
+            <span class="project-num">07</span>
             <div class="project-tags"><span>Python</span><span>MapReduce</span><span>MySQL</span><span>Hadoop</span></div>
           </div>
-          <h3 class="project-name">S&amp;P 500 Big Data Analysis</h3>
+          <div class="project-title-row"><h3 class="project-name">S&amp;P 500 Big Data Analysis</h3><span class="project-year">2026</span></div>
           <p class="project-desc">Processed 56.7 million rows across 2,000 CSV files (2.7 GB) to benchmark distributed MapReduce processing against traditional SQL on historical stock data.</p>
           <span class="project-cta">View on GitHub</span>
         </div>
       </a>
 
-      <a class="project-card" href="https://github.com/swhelan123/data-science-in-practice" target="_blank" rel="noopener">
-        <div class="project-img-wrap project-img-mark"><span>F1</span></div>
+      <a class="project-card" data-cat="data" href="https://github.com/swhelan123/data-science-in-practice" target="_blank" rel="noopener">
+        <div class="project-img-wrap">
+          <img src="assets/images/projects/f1-qualifying.jpg" alt="An F1 starting grid: does qualifying position decide the race?" loading="lazy" />
+          <span class="project-ribbon">131 races</span>
+        </div>
         <div class="project-body">
           <div class="project-top">
-            <span class="project-num">06</span>
+            <span class="project-num">08</span>
             <div class="project-tags"><span>Python</span><span>FastF1</span><span>statsmodels</span><span>pandas</span></div>
           </div>
-          <h3 class="project-name">When Does Qualifying Matter in F1?</h3>
+          <div class="project-title-row"><h3 class="project-name">When Does Qualifying Matter in F1?</h3><span class="project-year">2026</span></div>
           <p class="project-desc">Group data science project on six seasons (2020–2025) of FastF1 data. Designed a car-corrected Elo rating to separate driver skill from car performance, and led the OLS analysis across 131 races at 35 circuits: circuit layout was by far the strongest moderator of how much grid position decides the result.</p>
           <span class="project-cta">View on GitHub</span>
         </div>
       </a>
 
-      <a class="project-card" href="https://github.com/swhelan123/comp30750-info-vis-assignment-2" target="_blank" rel="noopener">
+      <a class="project-card" data-cat="data" href="https://github.com/swhelan123/comp30750-info-vis-assignment-2" target="_blank" rel="noopener">
         <div class="project-img-wrap">
           <img src="assets/images/info_viz.png" alt="Lichess Insights dashboard" loading="lazy" />
+          <span class="project-ribbon">~20k games</span>
         </div>
         <div class="project-body">
           <div class="project-top">
-            <span class="project-num">07</span>
+            <span class="project-num">09</span>
             <div class="project-tags"><span>Python</span><span>Streamlit</span><span>Plotly</span></div>
           </div>
-          <h3 class="project-name">Lichess Insights</h3>
+          <div class="project-title-row"><h3 class="project-name">Lichess Insights</h3><span class="project-year">2026</span></div>
           <p class="project-desc">Interactive analytics dashboard exploring ~20,000 chess games. Seven visualisations surfacing patterns in opening strategy, skill tiers, and time controls.</p>
           <span class="project-cta">View on GitHub</span>
         </div>
       </a>
 
-      <a class="project-card" href="https://github.com/swhelan123/f1-fantasy-predictor" target="_blank" rel="noopener">
+      <a class="project-card" data-cat="data" href="https://github.com/swhelan123/f1-fantasy-predictor" target="_blank" rel="noopener">
         <div class="project-img-wrap">
           <img src="assets/images/fantasy.png" alt="F1 Fantasy Predictor weekly report" loading="lazy" />
+          <span class="project-ribbon">ML + optimiser</span>
         </div>
         <div class="project-body">
           <div class="project-top">
-            <span class="project-num">08</span>
+            <span class="project-num">10</span>
             <div class="project-tags"><span>Python</span><span>LightGBM</span><span>PuLP</span><span>FastF1</span><span>GH Actions</span></div>
           </div>
-          <h3 class="project-name">F1 Fantasy Predictor</h3>
-          <p class="project-desc">Automated ML pipeline predicting optimal F1 Fantasy teams each race week. LightGBM model, PuLP knapsack optimiser, and GitHub Actions publishing weekly reports.</p>
+          <div class="project-title-row"><h3 class="project-name">F1 Fantasy Predictor</h3><span class="project-year">2026</span></div>
+          <p class="project-desc">Automated ML pipeline predicting optimal F1 Fantasy teams each race week. LightGBM model and PuLP knapsack optimiser, with GitHub Actions publishing weekly reports through the first half of the 2026 season.</p>
           <span class="project-cta">View on GitHub</span>
         </div>
       </a>
 
-      <a class="project-card" href="https://github.com/CleverTap/apns-http2/pull/116" target="_blank" rel="noopener">
+      <a class="project-card" data-cat="systems" href="https://github.com/CleverTap/apns-http2/pull/116" target="_blank" rel="noopener">
         <div class="project-img-wrap">
           <img src="assets/images/projects/apns.jpg" alt="apns-http2 open-source contribution" loading="lazy" />
+          <span class="project-ribbon">Open PR</span>
         </div>
         <div class="project-body">
           <div class="project-top">
-            <span class="project-num">09</span>
+            <span class="project-num">11</span>
             <div class="project-tags"><span>Java</span><span>Open Source</span><span>APNs</span></div>
           </div>
-          <h3 class="project-name">apns-http2 (CleverTap)</h3>
+          <div class="project-title-row"><h3 class="project-name">apns-http2 (CleverTap)</h3><span class="project-year">2025</span></div>
           <p class="project-desc">Open-source contribution to CleverTap's production push notification library, extending builder support for the full APNS payload spec with comprehensive unit tests.</p>
           <span class="project-cta">View Pull Request</span>
         </div>
       </a>
 
-      <div class="project-card">
+      <div class="project-card" data-cat="apps">
         <div class="project-img-wrap">
           <img src="assets/images/projects/smartcert.png" alt="SmartCert AI study platform" loading="lazy" />
+          <span class="project-ribbon">Retired</span>
         </div>
         <div class="project-body">
           <div class="project-top">
-            <span class="project-num">10</span>
+            <span class="project-num">12</span>
             <div class="project-tags"><span>Firebase</span><span>JavaScript</span><span>LLM APIs</span></div>
           </div>
-          <h3 class="project-name">SmartCert</h3>
+          <div class="project-title-row"><h3 class="project-name">SmartCert</h3><span class="project-year">2025 – 26</span></div>
           <p class="project-desc">Full-stack AI study platform for Irish Leaving Certificate students. Generated curriculum-specific practice questions and flashcards via LLM integration. Ran 2025–2026, now retired.</p>
         </div>
       </div>
 
-      <a class="project-card" href="https://github.com/swhelan123/clipper" target="_blank" rel="noopener">
-        <div class="project-img-wrap project-img-mark"><span>??</span></div>
+      <a class="project-card" data-cat="apps" href="https://github.com/swhelan123/clipper" target="_blank" rel="noopener">
+        <div class="project-img-wrap">
+          <img src="assets/images/projects/clipper.jpg" alt="Clipper: a ?? question copied to the clipboard and Gemini's answer pasted back" loading="lazy" />
+          <span class="project-ribbon">macOS</span>
+        </div>
         <div class="project-body">
           <div class="project-top">
-            <span class="project-num">11</span>
+            <span class="project-num">13</span>
             <div class="project-tags"><span>Python</span><span>Gemini API</span><span>macOS</span></div>
           </div>
-          <h3 class="project-name">Clipper</h3>
+          <div class="project-title-row"><h3 class="project-name">Clipper</h3><span class="project-year">2025</span></div>
           <p class="project-desc">A macOS clipboard watcher that answers you in place. Copy anything prefixed with <code>??</code> and it queries Gemini with recent context, then writes the answer straight back to your clipboard.</p>
           <span class="project-cta">View on GitHub</span>
         </div>
@@ -366,6 +477,7 @@
         <h3 class="edu-degree">BSc Computer Science<br>with Data Science &amp; AI</h3>
         <ul class="edu-details">
           <li><strong>Final year</strong> (stage 4), graduating 2027.</li>
+          <li><strong>Final year project:</strong> work distribution strategies for parallel single-source shortest path on CPU-GPU heterogeneous servers (CUDA, OpenMP).</li>
           <li><strong>GPA:</strong> 3.97 / 4.20, First Class Honours (1.1)</li>
           <li><strong>UCD Entrance Scholar:</strong> awarded to incoming students with the highest academic results from secondary school.</li>
           <li><strong>Colm Church Scholarship:</strong> 1 of 3 finalists, selected for academic excellence and community contribution. Award: MacBook Air and annual educational bursary.</li>
@@ -391,13 +503,13 @@
   <div class="section-inner">
     <div class="section-head reveal">
       <span class="section-num">05 / Skills</span>
-      <h2 class="section-title">Tools of<br>the <em>trade</em>.</h2>
+      <h2 class="section-title">Skills &amp;<br><em>interests</em>.</h2>
     </div>
     <div class="skills-grid reveal">
       <div>
         <span class="skill-group-title">Languages</span>
         <div class="skill-pills">
-          <span>Java</span><span>Python</span><span>C</span><span>C++</span><span>SQL</span><span>JavaScript</span><span>HTML / CSS</span><span>Bash</span>
+          <span>Java</span><span>Python</span><span>C</span><span>C++</span><span>SQL</span><span>JavaScript</span><span>CUDA</span><span>Swift</span><span>HTML / CSS</span><span>Bash</span>
         </div>
       </div>
       <div>
@@ -422,6 +534,40 @@
         <span class="skill-group-title">Testing &amp; Tooling</span>
         <div class="skill-pills">
           <span>pytest</span><span>Unity (C)</span><span>Artillery</span><span>Google Guava</span><span>PyQt6</span><span>LaTeX</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="beyond reveal">
+      <span class="skill-group-title">Beyond code</span>
+      <div class="beyond-feature">
+        <figure class="snap snap-solo">
+          <span class="tape" aria-hidden="true"></span>
+          <img src="assets/images/fsuk2026/flunkyball.jpg" alt="Shane kissing the Flunkyball World Cup 2026 trophy at the FSUK campsite" loading="lazy" />
+          <figcaption>Silverstone · 19 Jul 2026</figcaption>
+        </figure>
+        <div class="beyond-feature-text">
+          <span class="pill pill-live">Reigning champions</span>
+          <h3>Flunkyball World Cup 2026</h3>
+          <p>FSUK has scrutineering, a tilt table and, after dark, an unofficial campsite flunkyball tournament run by FSUK Memes. In 2026 UCDFS won it, and the trophy came home in the van with the car.</p>
+        </div>
+      </div>
+      <div class="beyond-grid">
+        <div class="beyond-item">
+          <h3>Formula 1</h3>
+          <p>Enough to build two projects on it: a fantasy team optimiser and a study of when qualifying actually matters.</p>
+        </div>
+        <div class="beyond-item">
+          <h3>Chess</h3>
+          <p>Curious enough about openings to put 20,000 Lichess games into a dashboard.</p>
+        </div>
+        <div class="beyond-item">
+          <h3>Homelab</h3>
+          <p>A Linux box at home that hosts the team platform, CI runners and whatever I'm tinkering with that week.</p>
+        </div>
+        <div class="beyond-item">
+          <h3>Audio</h3>
+          <p>Picky enough about headphone EQ to write a Mac app for it.</p>
         </div>
       </div>
     </div>
@@ -520,6 +666,6 @@
   </div>
 </footer>
 
-<script src="assets/js/script.js"></script>
+<script src="assets/js/script.js?v=20261203k"></script>
 </body>
 </html>

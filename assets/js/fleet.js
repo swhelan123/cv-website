@@ -4,8 +4,9 @@
 // the same tour runs as HUD panels over a CSS starfield.
 
 const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
-// Set once the read-only fleet API is deployed on the server.
-const FLEET_API = null; // e.g. 'https://fleet.shane-whelan.ie/v1/fleet'
+// Read-only, allowlisted stats from fleet-api on the server (~/fleet-api).
+// If it's unreachable the tour falls back to the bundled snapshot.
+const FLEET_API = 'https://fleet.shane-whelan.ie/v1/fleet';
 const SNAPSHOT_URL = new URL('../data/fleet-snapshot.json?v=20261203', import.meta.url).href;
 const CSS_URL = new URL('../css/fleet.css?v=20261203h', import.meta.url).href;
 
@@ -298,7 +299,11 @@ class Fleet {
     const rows = sys.bodies.map(b => {
       const c = d.containers[b.name];
       let state = 'up', meta = '';
-      if (b.process) { state = d.host.actionsRunner === 'online' ? 'up' : 'down'; meta = `<span>process</span><span>${d.host.actionsRunner || 'unknown'}</span>`; }
+      if (b.process) {
+        const r = d.host.actionsRunner;
+        state = r === 'online' ? 'up' : r === 'offline' ? 'down' : 'unknown';
+        meta = `<span>host process</span><span>${r || 'status not reported'}</span>`;
+      }
       else if (!c) { state = 'unknown'; meta = '<span>no data</span>'; }
       else {
         state = c.status !== 'running' ? 'down' : (c.health === 'unhealthy' ? 'warn' : 'up');
@@ -787,6 +792,7 @@ class Fleet {
   }
 
   stopAudio() {
+    this.muted = true; // stop timers that fire after close from scheduling sounds
     if (!this.ac) return;
     this.master.gain.setTargetAtTime(0, this.ac.currentTime, 0.08);
     const ac = this.ac;

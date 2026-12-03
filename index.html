@@ -23,7 +23,7 @@
   <link rel="manifest"         href="site.webmanifest" />
   <meta name="theme-color"     content="#0a3d2e" />
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261203e" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261203i" />
 </head>
 <body>
 
@@ -328,18 +328,21 @@
         </div>
       </a>
 
-      <div class="project-card" data-cat="systems">
+      <div class="project-card is-launch" data-cat="systems" data-fleet-launch role="button" tabindex="0" aria-label="Home Server: fly through the containers running on it (interactive 3D tour)">
         <div class="project-img-wrap">
           <img src="assets/images/projects/homeserver.jpg" alt="Terminal showing a grid of Docker containers on the home server" loading="lazy" />
-          <span class="project-ribbon">~20 containers</span>
+          <span class="launch-warp" aria-hidden="true"></span>
+          <span class="project-ribbon">34 containers</span>
+          <span class="launch-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>Fly through it</span>
         </div>
         <div class="project-body">
           <div class="project-top">
             <span class="project-num">06</span>
-            <div class="project-tags"><span>Linux</span><span>Docker</span><span>GitHub Actions</span><span>GitLab CI</span></div>
+            <div class="project-tags"><span>Linux</span><span>Docker</span><span>nginx</span><span>GitHub Actions</span></div>
           </div>
           <div class="project-title-row"><h3 class="project-name">Home Server</h3><span class="project-year">Ongoing</span></div>
-          <p class="project-desc">A Linux home server running ~20 Docker containers, including the UCDFS Team Platform in production, with self-hosted CI runners for GitHub Actions and GitLab.</p>
+          <p class="project-desc">An old ASUS laptop (Celeron N4020, 4&nbsp;GB) running 34 Docker containers behind nginx: the UCDFS platform and its live car-telemetry relay, Overleaf, Nextcloud, AI tools, and a self-hosted GitHub Actions runner that deploys the team platform.</p>
+          <span class="project-cta">Board the ship</span>
         </div>
       </div>
 
@@ -663,6 +666,6 @@
   </div>
 </footer>
 
-<script src="assets/js/script.js?v=20261203e"></script>
+<script src="assets/js/script.js?v=20261203i"></script>
 </body>
 </html>

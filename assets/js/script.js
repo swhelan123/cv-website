@@ -49,6 +49,21 @@
     });
   }));
 
+  // ——— Home server: dive into the fleet tour (module + Three.js load on demand) ———
+  const launch = document.querySelector('[data-fleet-launch]');
+  if (launch) {
+    let mod = null;
+    const load = () => (mod ||= import('./fleet.js?v=20261203j').catch(err => { mod = null; throw err; }));
+    const go = () => load()
+      .then(m => m.openFleet(launch))
+      .catch(err => console.warn('fleet tour failed to load', err));
+    ['pointerenter', 'focus'].forEach(ev => launch.addEventListener(ev, load, { once: true }));
+    launch.addEventListener('click', go);
+    launch.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+    });
+  }
+
   // ——— FSUK 2027 countdown (date is provisional) ———
   const countdown = document.getElementById('fsukCountdown');
   if (countdown) {

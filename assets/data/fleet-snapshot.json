@@ -1,0 +1,175 @@
+{
+ "source": "snapshot",
+ "capturedAt": "2026-12-03T12:14:30Z",
+ "host": {
+  "model": "ASUS VivoBook E410MA",
+  "cpu": "Intel Celeron N4020",
+  "cores": 2,
+  "memTotalMiB": 3744,
+  "memUsedMiB": 2771,
+  "uptimeSeconds": 2652154,
+  "load": [
+   0.82,
+   1.59,
+   1.76
+  ],
+  "containersRunning": 34,
+  "actionsRunner": "online"
+ },
+ "containers": {
+  "ucdfs-prod": {
+   "status": "running",
+   "health": "healthy",
+   "startedAt": "2026-11-14T18:19:55Z",
+   "cpu": 0.28,
+   "memMiB": 15.6
+  },
+  "ucdfs-stage": {
+   "status": "running",
+   "health": "healthy",
+   "startedAt": "2026-11-02T19:32:23Z",
+   "cpu": 0.29,
+   "memMiB": 12.1
+  },
+  "ucdfs-live": {
+   "status": "running",
+   "health": null,
+   "startedAt": "2026-11-24T16:18:06Z",
+   "cpu": 0.0,
+   "memMiB": 9.8
+  },
+  "sharelatex": {
+   "status": "running",
+   "health": null,
+   "startedAt": "2026-11-02T19:39:22Z",
+   "cpu": 9.74,
+   "memMiB": 248.0
+  },
+  "mongo": {
+   "status": "running",
+   "health": "healthy",
+   "startedAt": "2026-11-02T19:32:23Z",
+   "cpu": 1.3,
+   "memMiB": 59.8
+  },
+  "redis": {
+   "status": "running",
+   "health": null,
+   "startedAt": "2026-11-02T19:32:24Z",
+   "cpu": 0.54,
+   "memMiB": 6.2
+  },
+  "nextcloud": {
+   "status": "running",
+   "health": null,
+   "startedAt": "2026-11-02T19:32:30Z",
+   "cpu": 0.01,
+   "memMiB": 5.7
+  },
+  "nextcloud-db": {
+   "status": "running",
+   "health": null,
+   "startedAt": "2026-11-02T19:32:24Z",
+   "cpu": 0.01,
+   "memMiB": 4.2
+  },
+  "open-webui": {
+   "status": "running",
+   "health": "healthy",
+   "startedAt": "2026-11-06T01:07:51Z",
+   "cpu": 0.56,
+   "memMiB": 130.2
+  },
+  "odysseus-odysseus-1": {
+   "status": "running",
+   "health": null,
+   "startedAt": "2026-11-16T01:18:04Z",
+   "cpu": 0.29,
+   "memMiB": 22.1
+  },
+  "odysseus-chromadb-1": {
+   "status": "running",
+   "health": null,
+   "startedAt": "2026-11-02T19:32:24Z",
+   "cpu": 0.0,
+   "memMiB": 1.1
+  },
+  "odysseus-searxng-1": {
+   "status": "running",
+   "health": "healthy",
+   "startedAt": "2026-11-02T19:32:23Z",
+   "cpu": 0.0,
+   "memMiB": 40.5
+  },
+  "odysseus-ntfy-1": {
+   "status": "running",
+   "health": null,
+   "startedAt": "2026-11-02T19:32:24Z",
+   "cpu": 0.0,
+   "memMiB": 13.8
+  },
+  "gym": {
+   "status": "running",
+   "health": "healthy",
+   "startedAt": "2026-11-21T01:45:15Z",
+   "cpu": 0.0,
+   "memMiB": 31.9
+  },
+  "gym-planner": {
+   "status": "running",
+   "health": "healthy",
+   "startedAt": "2026-11-21T01:45:15Z",
+   "cpu": 0.12,
+   "memMiB": 22.6
+  },
+  "gym-osrm": {
+   "status": "running",
+   "health": null,
+   "startedAt": "2026-11-02T19:32:23Z",
+   "cpu": 0.0,
+   "memMiB": 0.8
+  },
+  "nginx-proxy-manager": {
+   "status": "running",
+   "health": null,
+   "startedAt": "2026-11-22T18:11:33Z",
+   "cpu": 0.02,
+   "memMiB": 102.5
+  },
+  "pihole": {
+   "status": "running",
+   "health": "healthy",
+   "startedAt": "2026-11-14T18:08:49Z",
+   "cpu": 0.23,
+   "memMiB": 37.3
+  },
+  "portainer": {
+   "status": "running",
+   "health": null,
+   "startedAt": "2026-11-02T19:32:23Z",
+   "cpu": 0.0,
+   "memMiB": 21.6
+  },
+  "homepage": {
+   "status": "running",
+   "health": "healthy",
+   "startedAt": "2026-11-02T19:32:24Z",
+   "cpu": 0.0,
+   "memMiB": 73.3
+  },
+  "serverdeck": {
+   "status": "running",
+   "health": "healthy",
+   "startedAt": "2026-11-06T04:07:20Z",
+   "cpu": 0.03,
+   "memMiB": 47.4
+  },
+  "serverdeck-docker-gateway": {
+   "status": "running",
+   "health": "healthy",
+   "startedAt": "2026-11-06T04:07:20Z",
+   "cpu": 0.03,
+   "memMiB": 3.8
+  }
+ }
+}

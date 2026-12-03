@@ -1,26 +1,17 @@
-// Cinematic Spatial Web Audio Engine for Fleet (starts muted, zero external assets).
-// Algorithmic stereo space reverb + evolving Interstellar-style deep pad +
-// hyperspace turbine & sub-bass drop + per-system crystalline arrival harmonics.
+// Tactile Mechanical Foley & Playful Percussive Synth Engine for the Diorama.
+// Synthesises laptop hinge clicks, EV traction-motor whine, wooden bookcase
+// domino clacks, window breeze, AI bubble bloops, and cast-iron barbell clinks.
+// Starts muted by default; zero external audio files.
 
-// Gentle Lydian / pentatonic arrival intervals per system index
-const SYSTEM_CHORDS = [
-  [220.0, 329.63, 493.88],   // Gateway: A3 - E4 - B4
-  [196.0, 293.66, 440.0],    // UCDFS:   G3 - D4 - A4
-  [246.94, 369.99, 554.37],  // Overleaf: B3 - F#4 - C#5
-  [261.63, 392.0, 587.33],   // Nextcloud: C4 - G4 - D5
-  [233.08, 349.23, 523.25],  // AI:       Bb3 - F4 - C5
-  [174.61, 261.63, 392.0],   // Gym:      F3 - C4 - G4
-  [293.66, 440.0, 659.25],   // Control:  D4 - A4 - E5
-];
-
-export class FleetAudio {
+export class DioramaAudio {
   constructor() {
     this.muted = true;
     this.ac = null;
     this.master = null;
-    this.reverb = null;
-    this.padFilter = null;
     this.noise = null;
+    this.evOsc = null;
+    this.evGain = null;
+    this.lastAct = -1;
   }
 
   init() {
@@ -33,64 +24,32 @@ export class FleetAudio {
     this.master.gain.value = 0;
     this.master.connect(ac.destination);
 
-    // Algorithmic 2.8s stereo space reverb impulse response
-    const len = Math.floor(ac.sampleRate * 2.8);
-    const ir = ac.createBuffer(2, len, ac.sampleRate);
-    for (let ch = 0; ch < 2; ch++) {
-      const data = ir.getChannelData(ch);
-      for (let i = 0; i < len; i++) {
-        const decay = Math.pow(1 - i / len, 2.7);
-        data[i] = (Math.random() * 2 - 1) * decay * 0.45;
-      }
-    }
-    this.reverb = ac.createConvolver();
-    this.reverb.buffer = ir;
-    const wetGain = ac.createGain();
-    wetGain.gain.value = 0.42;
-    this.reverb.connect(wetGain).connect(this.master);
+    // Short noise buffer for crisp mechanical clicks, air whooshes, and wood transients
+    this.noise = ac.createBuffer(1, Math.floor(ac.sampleRate * 1.5), ac.sampleRate);
+    const ch = this.noise.getChannelData(0);
+    for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
 
-    // Evolving warm deep-space pad (sub-bass sine + detuned fifths through gentle low-pass)
-    const lp = ac.createBiquadFilter();
-    lp.type = 'lowpass';
-    lp.frequency.value = 180;
-    lp.Q.value = 2.6;
-
-    const padGain = ac.createGain();
-    padGain.gain.value = 0.14;
-    lp.connect(padGain);
-    padGain.connect(this.master);
-    padGain.connect(this.reverb);
-    this.padFilter = lp;
-
-    // Sub-bass root + warm detuned harmonic fifths
-    [
-      { f: 55.0, type: 'sine', g: 0.7 },
-      { f: 55.25, type: 'triangle', g: 0.35 },
-      { f: 110.0, type: 'sawtooth', g: 0.25 },
-      { f: 164.81, type: 'sine', g: 0.22 },
-      { f: 165.35, type: 'triangle', g: 0.16 },
-    ].forEach(({ f, type, g }) => {
-      const o = ac.createOscillator();
-      const og = ac.createGain();
-      o.type = type;
-      o.frequency.value = f;
-      og.gain.value = g;
-      o.connect(og).connect(lp);
-      o.start();
-    });
-
-    // Slow breathing LFO on pad cutoff
-    const lfo = ac.createOscillator();
-    const lfoG = ac.createGain();
-    lfo.frequency.value = 0.11;
-    lfoG.gain.value = 65;
-    lfo.connect(lfoG).connect(lp.frequency);
-    lfo.start();
-
-    // Shared white-noise buffer for hyperspace plasma whoosh
-    this.noise = ac.createBuffer(1, ac.sampleRate * 2.5, ac.sampleRate);
-    const nch = this.noise.getChannelData(0);
-    for (let i = 0; i < nch.length; i++) nch[i] = Math.random() * 2 - 1;
+    // Continuous subtle EV traction inverter whine (only audible during Act 2!)
+    const ev = ac.createOscillator();
+    const ev2 = ac.createOscillator();
+    const evFilter = ac.createBiquadFilter();
+    const evG = ac.createGain();
+    ev.type = 'sawtooth';
+    ev2.type = 'triangle';
+    ev.frequency.value = 340;
+    ev2.frequency.value = 682;
+    evFilter.type = 'bandpass';
+    evFilter.frequency.value = 950;
+    evFilter.Q.value = 3.2;
+    evG.gain.value = 0.0001;
+    ev.connect(evFilter);
+    ev2.connect(evFilter);
+    evFilter.connect(evG).connect(this.master);
+    ev.start();
+    ev2.start();
+    this.evOsc = ev;
+    this.evOsc2 = ev2;
+    this.evGain = evG;
   }
 
   setMuted(muted) {
@@ -99,129 +58,173 @@ export class FleetAudio {
       this.init();
       if (!this.ac) return;
       this.ac.resume();
-      this.master.gain.setTargetAtTime(0.58, this.ac.currentTime, 0.35);
+      this.master.gain.setTargetAtTime(0.65, this.ac.currentTime, 0.08);
+      this.playWoodClick(900, 0.06);
     } else if (this.ac) {
-      this.master.gain.setTargetAtTime(0, this.ac.currentTime, 0.12);
+      this.master.gain.setTargetAtTime(0, this.ac.currentTime, 0.06);
     }
   }
 
-  updateWarp(warp) {
+  update(rawProgress, velocity = 0) {
     if (!this.ac || this.muted) return;
-    this.padFilter.frequency.setTargetAtTime(180 + warp * 1200, this.ac.currentTime, 0.08);
+    const p = ((rawProgress % 8) + 8) % 8;
+    const act = Math.floor(p);
+
+    // Continuous E135 electric motor whine during Act 2 (1.0 -> 2.05)
+    const onTrack = p > 0.98 && p < 2.08;
+    const targetEv = onTrack ? 0.032 : 0.0001;
+    this.evGain.gain.setTargetAtTime(targetEv, this.ac.currentTime, 0.08);
+    if (onTrack) {
+      const pitch = 310 + ((p - 1.0) * 210) + Math.abs(velocity) * 40;
+      this.evOsc.frequency.setTargetAtTime(pitch, this.ac.currentTime, 0.06);
+      this.evOsc2.frequency.setTargetAtTime(pitch * 2.005, this.ac.currentTime, 0.06);
+    }
+
+    if (act !== this.lastAct) {
+      this.lastAct = act;
+      this.triggerActFoley(act);
+    }
   }
 
-  playWarp(duration = 1.8) {
+  triggerActFoley(act) {
     if (!this.ac || this.muted) return;
-    const ac = this.ac;
-    const t = ac.currentTime;
+    switch (act) {
+      case 0: // Act 1: Laptop hinge snap + warm marimba fifth
+        this.playWoodClick(680, 0.09);
+        this.playMarimba(392.0, 0);
+        this.playMarimba(587.33, 0.07);
+        break;
+      case 1: // Act 2: Portal whoosh onto Silverstone
+        this.playWhoosh(0.38, 1200);
+        break;
+      case 2: // Act 3: Pit-garage socket ratchet clicks
+        [0, 0.055, 0.11].forEach(d => this.playWoodClick(1450, 0.06, d));
+        break;
+      case 3: // Act 4: 5 staggered walnut bookcase domino clacks!
+        [0, 0.055, 0.11, 0.165, 0.22].forEach((d, i) => {
+          this.playWoodClick(420 + i * 55, 0.11, d);
+        });
+        break;
+      case 4: // Act 5: Window casement breeze + airy sky bell
+        this.playWhoosh(0.55, 780);
+        this.playMarimba(659.25, 0.08);
+        this.playMarimba(987.77, 0.16);
+        break;
+      case 5: // Act 6: Playful AI speech-bubble bloops!
+        this.playBloop(340, 680, 0);
+        this.playBloop(440, 880, 0.11);
+        break;
+      case 6: // Act 7: Heavy cast-iron Olympic weight plate metallic clink!
+        this.playIronClink();
+        break;
+      case 7: // Act 8: Crisp tactile switch snap back onto VivoBook desk
+        this.playWoodClick(1120, 0.08, 0);
+        this.playMarimba(523.25, 0.06);
+        break;
+    }
+  }
 
-    // 1. Harmonic drive spool-up & drop
-    const o = ac.createOscillator();
-    const og = ac.createGain();
-    const filt = ac.createBiquadFilter();
-    o.type = 'sawtooth';
-    o.frequency.setValueAtTime(58, t);
-    o.frequency.exponentialRampToValueAtTime(440, t + duration * 0.44);
-    o.frequency.exponentialRampToValueAtTime(64, t + duration);
-
-    filt.type = 'lowpass';
-    filt.frequency.setValueAtTime(320, t);
-    filt.frequency.exponentialRampToValueAtTime(2200, t + duration * 0.42);
-    filt.frequency.exponentialRampToValueAtTime(240, t + duration);
-
-    og.gain.setValueAtTime(0.0001, t);
-    og.gain.exponentialRampToValueAtTime(0.085, t + duration * 0.38);
-    og.gain.exponentialRampToValueAtTime(0.0001, t + duration);
-
-    o.connect(filt).connect(og);
-    og.connect(this.master);
-    og.connect(this.reverb);
-    o.start(t);
-    o.stop(t + duration + 0.08);
-
-    // 2. Relativistic plasma whoosh (swept bandpass noise)
-    const n = ac.createBufferSource();
-    n.buffer = this.noise;
+  playWoodClick(freq = 600, gain = 0.09, delay = 0) {
+    if (!this.ac || this.muted) return;
+    const ac = this.ac, t = ac.currentTime + delay;
+    const src = ac.createBufferSource();
+    src.buffer = this.noise;
     const bp = ac.createBiquadFilter();
     bp.type = 'bandpass';
-    bp.Q.value = 1.1;
-    bp.frequency.setValueAtTime(220, t);
-    bp.frequency.exponentialRampToValueAtTime(3600, t + duration * 0.46);
-    bp.frequency.exponentialRampToValueAtTime(300, t + duration);
-
-    const ng = ac.createGain();
-    ng.gain.setValueAtTime(0.0001, t);
-    ng.gain.exponentialRampToValueAtTime(0.18, t + duration * 0.42);
-    ng.gain.exponentialRampToValueAtTime(0.0001, t + duration * 1.05);
-
-    n.connect(bp).connect(ng);
-    ng.connect(this.master);
-    ng.connect(this.reverb);
-    n.start(t);
-    n.stop(t + duration + 0.15);
-
-    // 3. Cinema sub-bass arrival drop right as we exit hyperspace
-    const dropT = t + duration * 0.72;
-    const sub = ac.createOscillator();
-    const subG = ac.createGain();
-    sub.type = 'sine';
-    sub.frequency.setValueAtTime(92, dropT);
-    sub.frequency.exponentialRampToValueAtTime(32, dropT + 0.65);
-    subG.gain.setValueAtTime(0.0001, dropT);
-    subG.gain.exponentialRampToValueAtTime(0.28, dropT + 0.03);
-    subG.gain.exponentialRampToValueAtTime(0.0001, dropT + 0.85);
-    sub.connect(subG).connect(this.master);
-    sub.start(dropT);
-    sub.stop(dropT + 0.9);
+    bp.frequency.value = freq;
+    bp.Q.value = 6.5;
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(gain, t + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
+    src.connect(bp).connect(g).connect(this.master);
+    src.start(t);
+    src.stop(t + 0.065);
   }
 
-  playArrival(systemIndex = 0) {
+  playMarimba(freq, delay = 0) {
     if (!this.ac || this.muted) return;
-    const ac = this.ac;
-    const t = ac.currentTime;
-    const chord = SYSTEM_CHORDS[systemIndex % SYSTEM_CHORDS.length];
-    chord.forEach((freq, i) => {
+    const ac = this.ac, t = ac.currentTime + delay;
+    const o = ac.createOscillator();
+    const g = ac.createGain();
+    o.type = 'sine';
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.075, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.36);
+    o.connect(g).connect(this.master);
+    o.start(t);
+    o.stop(t + 0.38);
+  }
+
+  playBloop(f0, f1, delay = 0) {
+    if (!this.ac || this.muted) return;
+    const ac = this.ac, t = ac.currentTime + delay;
+    const o = ac.createOscillator();
+    const g = ac.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(f0, t);
+    o.frequency.exponentialRampToValueAtTime(f1, t + 0.09);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.085, t + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+    o.connect(g).connect(this.master);
+    o.start(t);
+    o.stop(t + 0.15);
+  }
+
+  playWhoosh(dur = 0.4, peakFreq = 900) {
+    if (!this.ac || this.muted) return;
+    const ac = this.ac, t = ac.currentTime;
+    const src = ac.createBufferSource();
+    src.buffer = this.noise;
+    const bp = ac.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.Q.value = 1.2;
+    bp.frequency.setValueAtTime(240, t);
+    bp.frequency.exponentialRampToValueAtTime(peakFreq, t + dur * 0.45);
+    bp.frequency.exponentialRampToValueAtTime(280, t + dur);
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.09, t + dur * 0.4);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(bp).connect(g).connect(this.master);
+    src.start(t);
+    src.stop(t + dur + 0.05);
+  }
+
+  playIronClink() {
+    if (!this.ac || this.muted) return;
+    const ac = this.ac, t = ac.currentTime;
+    // Inharmonic metallic partials for realistic Olympic iron plate clink + low thud
+    [118, 842, 1318, 2190].forEach((f, i) => {
       const o = ac.createOscillator();
       const g = ac.createGain();
-      o.type = 'sine';
-      o.frequency.value = freq;
-      const start = t + i * 0.085;
-      g.gain.setValueAtTime(0.0001, start);
-      g.gain.exponentialRampToValueAtTime(0.048 / (1 + i * 0.25), start + 0.05);
-      g.gain.exponentialRampToValueAtTime(0.0001, start + 1.35);
-      o.connect(g);
-      g.connect(this.master);
-      g.connect(this.reverb);
-      o.start(start);
-      o.stop(start + 1.45);
+      o.type = i === 0 ? 'triangle' : 'sine';
+      o.frequency.value = f;
+      const amp = i === 0 ? 0.12 : 0.038 / i;
+      const decay = i === 0 ? 0.18 : 0.32;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(amp, t + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + decay);
+      o.connect(g).connect(this.master);
+      o.start(t);
+      o.stop(t + decay + 0.03);
     });
   }
 
   playTick() {
-    if (!this.ac || this.muted) return;
-    const ac = this.ac;
-    const t = ac.currentTime;
-    const o = ac.createOscillator();
-    const g = ac.createGain();
-    o.type = 'sine';
-    o.frequency.setValueAtTime(1180, t);
-    o.frequency.exponentialRampToValueAtTime(640, t + 0.035);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.025, t + 0.004);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
-    o.connect(g).connect(this.master);
-    o.start(t);
-    o.stop(t + 0.05);
+    this.playWoodClick(1300, 0.035, 0);
   }
 
   dispose() {
     this.muted = true;
     if (!this.ac) return;
     try {
-      this.master.gain.setTargetAtTime(0, this.ac.currentTime, 0.06);
+      this.master.gain.setTargetAtTime(0, this.ac.currentTime, 0.05);
       const ac = this.ac;
       this.ac = null;
-      setTimeout(() => ac.close().catch(() => {}), 320);
+      setTimeout(() => ac.close().catch(() => {}), 250);
     } catch (_) {}
   }
 }

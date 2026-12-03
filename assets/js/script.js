@@ -53,7 +53,7 @@
   const launch = document.querySelector('[data-fleet-launch]');
   if (launch) {
     let mod = null;
-    const load = () => (mod ||= import('./fleet.js?v=20261203m').catch(err => { mod = null; throw err; }));
+    const load = () => (mod ||= import('./fleet.js?v=20261204a').catch(err => { mod = null; throw err; }));
     const go = () => load()
       .then(m => m.openFleet(launch))
       .catch(err => console.warn('fleet tour failed to load', err));

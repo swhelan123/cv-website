@@ -31,18 +31,40 @@ export class DioramaScreens {
       canvas.height = h;
       const ctx = canvas.getContext('2d');
       const tex = new THREE.CanvasTexture(canvas);
+      tex.flipY = false; // glTF UV (0,0) is top-left!
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.anisotropy = 4;
       this.screens[key] = { canvas, ctx, tex, w, h };
       return tex;
     };
 
-    make('vivobook', 1024, 640);   // Shared by Act 1 (Gateway) & Act 8 (Serverdeck)!
-    make('dash', 1024, 640);       // Act 2 -> 3 (ucdfs-live -> platform match-cut)
-    make('overleaf', 1152, 640);   // Act 4 ultrawide monitor
-    make('gymPhone', 512, 960);    // Act 7 power-rack phone
+    make('gateway', 1024, 640);    // Act 1 VivoBook Gateway
+    make('dash', 1024, 640);       // Act 2 E135 Steering-Wheel Dash (ucdfs-live)
+    make('platform', 1024, 640);   // Act 3 Pit-Garage Laptop (ucdfs.shane-whelan.ie)
+    make('overleaf', 1152, 640);   // Act 4 Walnut Study Ultrawide Monitor
+    make('gymPhone', 512, 960);    // Act 7 Power-Rack Smartphone
+    make('serverdeck', 1024, 640); // Act 8 Control VivoBook (Serverdeck)
+    make('windowGlass', 256, 256); // Act 4 Mullioned Window subtle warm glass reflection
 
-    this.update(0, 0);
+    // Paint initial static screens immediately
+    this.drawVivoBookScreen('gateway', 0, 0, 0);
+    this.drawDashOrPlatform('dash', 0, 0);
+    this.drawDashOrPlatform('platform', 0, 1);
+    this.drawOverleaf(0);
+    this.drawGymPhone(0, 6.2);
+    this.drawVivoBookScreen('serverdeck', 0, 1, 0);
+    this.drawWindowGlass();
+  }
+
+  drawWindowGlass() {
+    const { ctx, w, h, tex } = this.screens.windowGlass;
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, '#78bef7');
+    g.addColorStop(0.65, '#bfe2ff');
+    g.addColorStop(1, '#8bc79a');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    tex.needsUpdate = true;
   }
 
   get(key) {
@@ -50,39 +72,23 @@ export class DioramaScreens {
   }
 
   update(progress, time) {
-    // Only redraw screens relevant to the current act window to keep frame times < 1ms!
     const p = ((progress % 8) + 8) % 8;
-
-    if (p < 1.35 || p > 6.85) {
-      // VivoBook shows Gateway in Act 1 (p < 1.35), Serverdeck in Act 8 (p > 6.85),
-      // and smoothly cross-wipes between 7.82 -> 8.0 (0.0) for the seamless loop!
-      let serverdeckMix = 0;
-      if (p > 6.85) {
-        serverdeckMix = p < 7.82 ? 1 : 1 - (p - 7.82) / 0.18;
-      }
-      const gateOpen = p < 1.35 ? Math.max(0, Math.min(1, (p - 0.35) / 0.55)) : 0;
-      this.drawVivoBook(time, serverdeckMix, gateOpen);
-    }
-
-    if (p > 1.15 && p < 3.45) {
-      const platformMix = Math.max(0, Math.min(1, (p - 2.12) / 0.32));
-      this.drawDashAndPlatform(time, platformMix);
-    }
-
-    if (p > 2.85 && p < 4.55) {
-      this.drawOverleaf(time);
-    }
-
-    if (p > 5.85 && p < 7.55) {
-      this.drawGymPhone(time, p);
-    }
+    const act = Math.floor(p);
+    // Redraw active act & next act so dual-FBO portals stay live simultaneously!
+    const active = new Set([act, (act + 1) % 8]);
+    if (active.has(0)) this.drawVivoBookScreen('gateway', time, 0, 0);
+    if (active.has(1)) this.drawDashOrPlatform('dash', time, 0);
+    if (active.has(2)) this.drawDashOrPlatform('platform', time, 1);
+    if (active.has(3)) this.drawOverleaf(time);
+    if (active.has(6)) this.drawGymPhone(time, p);
+    if (active.has(7)) this.drawVivoBookScreen('serverdeck', time, 1, 0);
   }
 
   /* ------------------------------------------------------------------------
-     1 & 8. VivoBook Screen: Gateway Portal (Act 1) <-> Serverdeck (Act 8)
+     1 & 8. VivoBook Screen: Gateway (key='gateway') vs Serverdeck (key='serverdeck')
      ------------------------------------------------------------------------ */
-  drawVivoBook(t, serverdeckMix, gateOpen) {
-    const { ctx, w, h, tex } = this.screens.vivobook;
+  drawVivoBookScreen(key, t, serverdeckMix, gateOpen) {
+    const { ctx, w, h, tex } = this.screens[key];
     const d = this.data;
     const hInfo = d.host;
     const npm = d.containers['nginx-proxy-manager'] || { cpu: 0.02, memMiB: 102 };
@@ -308,10 +314,10 @@ export class DioramaScreens {
   }
 
   /* ------------------------------------------------------------------------
-     2 & 3. E135 Driver Dash (ucdfs-live) -> Pit Laptop (ucdfs.shane-whelan.ie)
+     2 & 3. E135 Driver Dash (key='dash') vs Pit Laptop (key='platform')
      ------------------------------------------------------------------------ */
-  drawDashAndPlatform(t, platformMix) {
-    const { ctx, w, h, tex } = this.screens.dash;
+  drawDashOrPlatform(key, t, platformMix) {
+    const { ctx, w, h, tex } = this.screens[key];
     const d = this.data;
 
     ctx.save();

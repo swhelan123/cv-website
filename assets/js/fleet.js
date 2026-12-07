@@ -1,17 +1,12 @@
-// Fleet: an interactive LTT-style 8-act kinetic low-poly diorama film through
-// the 34+ Docker containers running on an ASUS VivoBook E410MA home server.
-// Scroll / trackpad scrub at your own pace, or hit Play for a seamless loop.
+// Fleet: an interactive 8-scene real-GLB + Polyhaven HDRI + SSAO/DoF + Dual-FBO
+// Portal journey through the 34+ Docker containers on my home server.
 
-import { DioramaWorld, CHAPTERS } from './fleet/diorama.js?v=20261204b';
-import { DioramaAudio } from './fleet/audio.js?v=20261204b';
+import { DioramaWorld, CHAPTERS } from './fleet/diorama.js?v=20261207a';
+import { DioramaAudio } from './fleet/audio.js?v=20261207a';
 
-const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
 const FLEET_API = 'https://fleet.shane-whelan.ie/v1/fleet';
 const SNAPSHOT_URL = new URL('../data/fleet-snapshot.json?v=20261203', import.meta.url).href;
-const CSS_URL = new URL('../css/fleet.css?v=20261204b', import.meta.url).href;
-
-// Chapters whose background is sunlit / light-toned so HUD ink switches to dark editorial ink!
-const LIGHT_ACTS = new Set([0, 1, 4, 7]);
+const CSS_URL = new URL('../css/fleet.css?v=20261207a', import.meta.url).href;
 
 const CONTAINER_META = {
   'nginx-proxy-manager': { desc: "Reverse proxy & Let's Encrypt TLS for *.shane-whelan.ie." },
@@ -47,17 +42,15 @@ export async function openFleet(launchEl) {
   await active.open();
 }
 
-/* ------------------------------------------------------------------ */
-
 class DioramaPlayer {
   constructor(launchEl) {
     this.launchEl = launchEl;
     this.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    this.progress = 0;         // continuous smoothed timeline (unbounded, wraps mod 8)
-    this.targetProgress = 0;   // scroll / scrub / autoplay target
-    this.playing = false;      // starts in interactive scroll-scrub mode; Play button runs film!
+    this.progress = 0;
+    this.targetProgress = 0;
+    this.playing = false;
     this.inspectorOpen = false;
-    this.introOpen = 0;        // 0 -> 1 initial VivoBook lid-opening animation
+    this.introOpen = 0;
     this.currentChapter = -1;
     this.mouse = { x: 0, y: 0 };
     this.touchY = null;
@@ -72,7 +65,6 @@ class DioramaPlayer {
     this.buildDom();
     this.bindEvents();
 
-    // Expand cleanly from the Home Server card
     const r = this.launchEl.getBoundingClientRect();
     const inset = `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 4px)`;
     this.root.style.clipPath = inset;
@@ -87,11 +79,16 @@ class DioramaPlayer {
     this.THREE = three;
 
     if (three) {
-      try { this.initGL(); }
-      catch (err) { console.warn('fleet: WebGL unavailable', err); this.THREE = null; }
+      try {
+        await this.initGL();
+      } catch (err) {
+        console.warn('fleet: WebGL / GLB load failed', err);
+        this.THREE = null;
+      }
     }
     if (!this.THREE) this.root.classList.add('no-gl');
 
+    this.loaderEl.hidden = true;
     this.fillHostBadge();
     this.syncChapterUI(0, true);
     this.root.classList.add('ready');
@@ -130,8 +127,6 @@ class DioramaPlayer {
     this.listeners.push([target, ev, fn, opts]);
   }
 
-  /* ---------- DOM ---------- */
-
   buildDom() {
     this.dim = el('div', 'fleet-dim');
     this.root = el('div', 'fleet is-light');
@@ -142,6 +137,11 @@ class DioramaPlayer {
 
     this.root.innerHTML = `
       <canvas class="fleet-canvas" aria-hidden="true"></canvas>
+
+      <div class="fleet-loader" aria-live="polite">
+        <span>Loading 3D scenes &amp; HDRI…</span>
+        <div class="fleet-loader-bar"><i></i></div>
+      </div>
 
       <header class="fleet-top">
         <div class="fleet-ident">
@@ -204,6 +204,8 @@ class DioramaPlayer {
     document.body.append(this.dim, this.root);
 
     this.canvas = this.root.querySelector('.fleet-canvas');
+    this.loaderEl = this.root.querySelector('.fleet-loader');
+    this.loaderBar = this.root.querySelector('.fleet-loader-bar i');
     this.actNumEl = this.root.querySelector('.fleet-act-num');
     this.titleEl = this.root.querySelector('.fleet-title');
     this.captionEl = this.root.querySelector('.fleet-caption');
@@ -228,17 +230,14 @@ class DioramaPlayer {
       if (this.scrubbing) this.scrubToClientX(e.clientX);
     });
 
-    // Apple-style smooth wheel / trackpad scrubbing!
     this.on(this.root, 'wheel', e => {
       if (e.target.closest('.fleet-drawer')) return;
       e.preventDefault();
-      // Pause autoplay when user grabs the wheel so they have direct physical control
       if (this.playing) this.setPlaying(false);
       const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-      this.targetProgress += clamp(delta * 0.0018, -0.45, 0.45);
+      this.targetProgress += clamp(delta * 0.0017, -0.4, 0.4);
     }, { passive: false });
 
-    // Touch swipe vertical/horizontal scrubbing on mobile
     this.on(this.canvas, 'touchstart', e => {
       if (e.touches.length === 1) {
         this.touchY = e.touches[0].clientY;
@@ -256,7 +255,6 @@ class DioramaPlayer {
 
     this.on(this.canvas, 'touchend', () => { this.touchY = null; }, { passive: true });
 
-    // Scrubber bar click & drag
     this.on(this.scrubber, 'pointerdown', e => {
       this.scrubbing = true;
       if (this.playing) this.setPlaying(false);
@@ -267,11 +265,10 @@ class DioramaPlayer {
     this.on(window, 'pointerup', endScrub);
     this.on(window, 'pointercancel', endScrub);
 
-    // Chapter pills jump smoothlyalong shortest forward/backward path
     this.root.querySelectorAll('.fleet-chapters button').forEach(btn => {
       btn.addEventListener('click', () => {
         this.audio.playTick();
-        this.jumpToChapter(Number(btn.dataset.i) + 0.52);
+        this.jumpToChapter(Number(btn.dataset.i) + 0.38);
       });
     });
 
@@ -323,13 +320,13 @@ class DioramaPlayer {
   onKey(e) {
     if (e.key === 'Escape') { e.preventDefault(); this.close(); }
     else if (e.key === ' ' && !e.target.closest('button, a')) { e.preventDefault(); this.setPlaying(!this.playing); }
-    else if (e.key === 'ArrowRight') { e.preventDefault(); this.setPlaying(false); this.targetProgress += 0.5; }
-    else if (e.key === 'ArrowLeft') { e.preventDefault(); this.setPlaying(false); this.targetProgress -= 0.5; }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); this.setPlaying(false); this.targetProgress += 0.45; }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); this.setPlaying(false); this.targetProgress -= 0.45; }
     else if (e.key === 'm' || e.key === 'M') { this.toggleSound(); }
     else if (e.key === 'i' || e.key === 'I') { this.inspectBtn.click(); }
     else if (e.key >= '1' && e.key <= '8') {
       this.setPlaying(false);
-      this.jumpToChapter(Number(e.key) - 1 + 0.52);
+      this.jumpToChapter(Number(e.key) - 1 + 0.38);
     }
     else if (e.key === 'Tab') this.trapFocus(e);
   }
@@ -341,8 +338,6 @@ class DioramaPlayer {
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
-
-  /* ---------- HUD & Expandable Telemetry Inspector ---------- */
 
   fillHostBadge() {
     const d = this.data, h = d.host;
@@ -363,8 +358,7 @@ class DioramaPlayer {
     this.currentChapter = chIdx;
     const ch = CHAPTERS[chIdx];
 
-    // Switch HUD theme smoothly between crisp dark ink (on cream/sky acts) & crisp light ink (on dark rooms)!
-    this.root.classList.toggle('is-light', LIGHT_ACTS.has(chIdx));
+    this.root.classList.toggle('is-light', !!ch.lightHud);
     this.root.style.setProperty('--accent', ch.color);
 
     this.actNumEl.textContent = ch.act;
@@ -413,25 +407,26 @@ class DioramaPlayer {
     this.drawer.innerHTML = `<p class="drawer-head">Live Telemetry · Act ${ch.act}</p><ul>${rows}</ul>`;
   }
 
-  /* ---------- WebGL Initialisation & Loop ---------- */
-
-  initGL() {
+  async initGL() {
     const T = this.THREE;
     const renderer = new T.WebGLRenderer({
       canvas: this.canvas,
-      antialias: true,
+      antialias: false, // PostFX renders full Retina DepthTexture + Vogel Bokeh & SSAO
       powerPreference: 'high-performance',
     });
     this.dpr = Math.min(devicePixelRatio || 1, 2);
     renderer.setPixelRatio(this.dpr);
-    renderer.outputColorSpace = T.SRGBColorSpace;
-    renderer.toneMapping = T.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.06;
+    // Linear output into our custom SSAO + Bokeh DoF + ACES Filmic PostFX shader!
+    renderer.outputColorSpace = T.LinearSRGBColorSpace;
+    renderer.toneMapping = T.NoToneMapping;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = T.PCFSoftShadowMap;
     this.renderer = renderer;
 
     this.world = new DioramaWorld(T, renderer, this.data);
+    await this.world.load(pct => {
+      if (this.loaderBar) this.loaderBar.style.transform = `scaleX(${pct.toFixed(3)})`;
+    });
     this.resize();
   }
 
@@ -439,8 +434,10 @@ class DioramaPlayer {
     if (!this.renderer || !this.world) return;
     const w = this.canvas.clientWidth || innerWidth;
     const h = this.canvas.clientHeight || innerHeight;
+    this.dpr = Math.min(devicePixelRatio || 1, 2);
+    this.renderer.setPixelRatio(this.dpr);
     this.renderer.setSize(w, h, false);
-    this.world.resize(w, h);
+    this.world.setSize(w, h, this.dpr);
   }
 
   loop(now) {
@@ -448,19 +445,16 @@ class DioramaPlayer {
     this.clock = now;
     this.t = (this.t || 0) + dt;
 
-    // Initial VivoBook lid hinge-open intro over first 1.05s
     if (this.introOpen < 1) {
-      this.introOpen = Math.min(1, this.introOpen + (this.reduced ? 2 : dt * 0.95));
+      this.introOpen = Math.min(1, this.introOpen + (this.reduced ? 2 : dt * 0.9));
     }
 
-    // Continuous film playback advances ~0.24 acts/sec (~33s per full 8-act loop!)
     if (this.playing && this.introOpen >= 0.85) {
-      this.targetProgress += dt * 0.25;
+      this.targetProgress += dt * 0.22;
     }
 
-    // Silky critically-damped timeline smoothing
     const prev = this.progress;
-    const smoothK = this.reduced ? 1 : (1 - Math.exp(-dt * 8.5));
+    const smoothK = this.reduced ? 1 : (1 - Math.exp(-dt * 8.0));
     this.progress += (this.targetProgress - this.progress) * smoothK;
     const velocity = (this.progress - prev) / Math.max(dt, 0.001);
 
@@ -468,21 +462,17 @@ class DioramaPlayer {
     const chIdx = Math.floor(modP) % 8;
     this.syncChapterUI(chIdx);
 
-    // Update timeline scrubber bar
     this.scrubberFill.style.transform = `scaleX(${(modP / 8).toFixed(4)})`;
     this.scrubber.setAttribute('aria-valuenow', String(chIdx + 1));
 
-    // Update mechanical foley audio & render 3D diorama
     this.audio.update(modP, velocity);
     if (this.world && this.renderer) {
-      this.world.update(modP, this.t, dt, this.mouse, this.introOpen);
-      this.renderer.render(this.world.scene, this.world.camera);
+      this.world.render(modP, this.t, dt, this.mouse, this.introOpen);
     }
 
     this.raf = requestAnimationFrame(this.loop);
   }
 
-  // Expose helper for automated visual verification / jumping directly in tests
   setActForTest(p) {
     this.introOpen = 1;
     this.playing = false;
@@ -491,15 +481,12 @@ class DioramaPlayer {
   }
 }
 
-// Allow clean test hook on window when open
 if (typeof window !== 'undefined') {
   window.__fleetJump = p => active?.setActForTest(p);
 }
 
-/* ------------------------------------------------------------------ */
-
 async function loadThree() {
-  try { return await import(/* webpackIgnore: true */ THREE_URL); }
+  try { return await import('three'); }
   catch (err) { console.warn('fleet: could not load Three.js', err); return null; }
 }
 

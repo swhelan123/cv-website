@@ -52,11 +52,11 @@
   // ——— Home server: live card teaser + interactive 3D diorama tour ———
   const launch = document.querySelector('[data-fleet-launch]');
   if (launch) {
-    import('./fleet/teaser.js?v=20261204b')
+    import('./fleet/teaser.js?v=20261207a')
       .then(m => m.mountHomeServerTeaser(launch))
       .catch(() => {});
     let mod = null;
-    const load = () => (mod ||= import('./fleet.js?v=20261204b').catch(err => { mod = null; throw err; }));
+    const load = () => (mod ||= import('./fleet.js?v=20261207a').catch(err => { mod = null; throw err; }));
     const go = () => load()
       .then(m => m.openFleet(launch))
       .catch(err => console.warn('fleet tour failed to load', err));

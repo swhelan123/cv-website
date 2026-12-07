@@ -46,6 +46,22 @@ html.fleet-open, html.fleet-open body { overflow: hidden; }
 }
 .fleet.ready .fleet-canvas { opacity: 1; }
 
+.fleet-loader {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: grid; gap: .6rem; justify-items: center;
+  font: 600 .68rem/1 var(--mono, ui-monospace, monospace); letter-spacing: .14em; text-transform: uppercase;
+  color: #101713; z-index: 4;
+}
+.fleet-loader[hidden] { display: none; }
+.fleet-loader-bar {
+  width: 180px; height: 3px; border-radius: 3px;
+  background: rgba(16, 23, 19, .14); overflow: hidden;
+}
+.fleet-loader-bar i {
+  display: block; height: 100%; background: #1a5f47;
+  transform-origin: left; transform: scaleX(0.05); transition: transform .15s ease;
+}
+
 /* ---------- Top Editorial Header ---------- */
 .fleet-top {
   position: absolute; top: max(2.8vh, 22px); left: max(3.2vw, 24px); right: max(3.2vw, 24px);

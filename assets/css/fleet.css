@@ -1,284 +1,964 @@
-/* Fleet: Interactive 8-Act Low-Poly Diorama Film. Loaded on demand by assets/js/fleet.js. */
+/* Fleet: Interactive KiCad PCB Live Packet Switchboard & 3.7 GiB DDR4 SODIMM Wafer.
+   Loaded on demand by assets/js/fleet.js. */
 
 html.fleet-open, html.fleet-open body { overflow: hidden; }
 
 .fleet-dim {
   position: fixed; inset: 0; z-index: 999;
-  background: #0f1410; opacity: 0; pointer-events: none;
-  transition: opacity .45s ease;
+  background: #060e0b; opacity: 0; pointer-events: none;
+  transition: opacity .42s ease;
 }
-.fleet-dim.on { opacity: .85; }
+.fleet-dim.on { opacity: .88; }
 
 .fleet {
-  --accent: #39c97e;
-  --ink-fg: #f4f2eb;
-  --ink-sub: rgba(244, 242, 235, .72);
-  --ink-muted: rgba(244, 242, 235, .48);
-  --pill-bg: rgba(14, 19, 24, .72);
-  --pill-border: rgba(255, 255, 255, .14);
-  --shadow-txt: 0 2px 18px rgba(0, 0, 0, .35);
+  --soldermask: #071712;
+  --soldermask-hi: #0b221a;
+  --panel-bg: #0a1c16;
+  --chip-bg: #0e1714;
+  --chip-hi: #14241e;
+  --silk: #f4f0e6;
+  --silk-dim: rgba(244, 240, 230, .68);
+  --silk-muted: rgba(244, 240, 230, .42);
+  --enig: #e8a33d;
+  --enig-soft: rgba(232, 163, 61, .34);
+  --trace-line: rgba(127, 178, 145, .2);
+  --emerald: #3ce88e;
+  --crimson: #f25f4c;
+
   position: fixed; inset: 0; z-index: 1000;
-  background: #e8e3d5; color: var(--ink-fg);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 12px 18px 14px;
+  background:
+    radial-gradient(900px 500px at 32% 45%, rgba(26, 95, 71, .20), transparent 70%),
+    #05110d;
+  color: var(--silk);
   font-family: var(--sans, -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif);
-  overflow: hidden; overflow: clip; outline: none;
-  transition: clip-path .62s cubic-bezier(.72, 0, .16, 1), color .35s ease;
+  overflow: hidden;
+  outline: none;
+  transition: clip-path .56s cubic-bezier(.72, 0, .16, 1);
   -webkit-font-smoothing: antialiased;
   user-select: none;
-}
-
-/* Adaptive editorial ink on sunlit cream & sky acts (Acts 01, 02, 05, 08) */
-.fleet.is-light {
-  --ink-fg: #101713;
-  --ink-sub: rgba(16, 23, 19, .76);
-  --ink-muted: rgba(16, 23, 19, .54);
-  --shadow-txt: 0 1px 12px rgba(255, 255, 255, .45);
 }
 
 :where(.fleet) nav, :where(.fleet) footer, :where(.fleet) header {
   padding: 0; border: 0; background: none; color: inherit;
   backdrop-filter: none; -webkit-backdrop-filter: none; z-index: auto;
+  position: static;
 }
 
-.fleet-canvas {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-  display: block; touch-action: none;
-  opacity: 0; transition: opacity .65s ease .08s;
-}
-.fleet.ready .fleet-canvas { opacity: 1; }
-
-.fleet-loader {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  display: grid; gap: .6rem; justify-items: center;
-  font: 600 .68rem/1 var(--mono, ui-monospace, monospace); letter-spacing: .14em; text-transform: uppercase;
-  color: #101713; z-index: 4;
-}
-.fleet-loader[hidden] { display: none; }
-.fleet-loader-bar {
-  width: 180px; height: 3px; border-radius: 3px;
-  background: rgba(16, 23, 19, .14); overflow: hidden;
-}
-.fleet-loader-bar i {
-  display: block; height: 100%; background: #1a5f47;
-  transform-origin: left; transform: scaleX(0.05); transition: transform .15s ease;
+.fleet button:focus-visible, .fleet a:focus-visible {
+  outline: 2px solid var(--enig);
+  outline-offset: 2px;
 }
 
-/* ---------- Top Editorial Header ---------- */
-.fleet-top {
-  position: absolute; top: max(2.8vh, 22px); left: max(3.2vw, 24px); right: max(3.2vw, 24px);
-  display: flex; justify-content: space-between; align-items: flex-start; gap: 1.2rem;
-  pointer-events: none;
-  opacity: 0; transform: translateY(-8px);
-  transition: opacity .5s ease .22s, transform .5s ease .22s;
-}
-.fleet.ready .fleet-top { opacity: 1; transform: none; }
-
-.fleet-ident { max-width: 46ch; }
-.fleet-eyebrow { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; }
-
-.fleet-kicker {
-  font: 600 .66rem/1 var(--mono, ui-monospace, monospace); letter-spacing: .16em; text-transform: uppercase;
-  color: var(--ink-sub); text-shadow: var(--shadow-txt);
-  display: inline-flex; align-items: center; gap: .48rem;
-}
-.fleet-dot {
-  width: 7px; height: 7px; border-radius: 50%;
-  background: var(--accent); box-shadow: 0 0 10px var(--accent);
+/* ---------- Top Silkscreen Header & Hardware Trigger Bar ---------- */
+.pcb-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 14px;
+  background: rgba(10, 28, 22, .85);
+  border: 1px solid rgba(232, 163, 61, .22);
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04), 0 8px 24px rgba(0, 0, 0, .28);
 }
 
-.fleet-source {
-  font: 600 .58rem/1 var(--mono, ui-monospace, monospace); letter-spacing: .12em; text-transform: uppercase;
-  color: #f4f2eb; background: rgba(14, 19, 24, .68);
-  border: 1px solid rgba(255, 255, 255, .14); border-radius: 999px;
-  padding: 4px 9px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-}
-.fleet-source.live { color: #5ef2a5; border-color: rgba(94, 242, 165, .35); }
-
-.fleet-title {
-  font-family: var(--serif, Georgia, serif); font-weight: 400;
-  font-size: clamp(2.1rem, 4.1vw, 3.35rem); line-height: 1.02; letter-spacing: -.022em;
-  margin: .45rem 0 .35rem;
-  color: var(--ink-fg); text-shadow: var(--shadow-txt);
-  transition: color .35s ease;
+.pcb-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
 }
 
-.fleet-caption {
-  font-size: .92rem; line-height: 1.45; max-width: 44ch;
-  color: var(--ink-sub); text-shadow: var(--shadow-txt);
-  transition: color .35s ease;
+.pcb-kicker-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
-/* ---------- Top-Right Pill Controls ---------- */
-.fleet-actions {
-  display: flex; align-items: center; gap: .45rem; pointer-events: auto;
+.pcb-rev {
+  font: 600 .62rem/1 var(--mono, ui-monospace, Menlo, monospace);
+  letter-spacing: .12em;
+  color: var(--enig);
+  white-space: nowrap;
 }
 
-.fleet-inspect-btn {
-  display: inline-flex; align-items: center; gap: .5rem;
-  height: 38px; padding: 0 14px; border-radius: 999px;
-  font: 600 .68rem/1 var(--mono, ui-monospace, monospace); letter-spacing: .06em;
-  color: #f4f2eb; background: var(--pill-bg);
-  border: 1px solid var(--pill-border);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .22);
-  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-  cursor: pointer; transition: background .2s, border-color .2s, transform .16s;
+.pcb-source {
+  font: 600 .56rem/1 var(--mono, ui-monospace, Menlo, monospace);
+  letter-spacing: .11em;
+  padding: 3px 7px;
+  border-radius: 4px;
+  color: var(--silk-dim);
+  background: rgba(244, 240, 230, .06);
+  border: 1px solid rgba(244, 240, 230, .14);
 }
-.fleet-inspect-btn:hover { background: rgba(20, 27, 34, .88); border-color: rgba(255, 255, 255, .28); }
-.fleet-inspect-btn[aria-expanded="true"] { border-color: var(--accent); color: #fff; }
-.fleet-inspect-btn .live-led {
+.pcb-source.is-live {
+  color: var(--emerald);
+  background: rgba(60, 232, 142, .1);
+  border-color: rgba(60, 232, 142, .35);
+}
+
+.pcb-title {
+  margin: 0;
+  font-family: var(--serif, Georgia, serif);
+  font-weight: 400;
+  font-size: clamp(1.18rem, 1.65vw, 1.5rem);
+  line-height: 1.08;
+  letter-spacing: -.015em;
+  color: var(--silk);
+  white-space: nowrap;
+}
+
+/* Hardware Scenario Push-Buttons */
+.pcb-triggers {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pcb-trig-btn {
+  --sc: #3ce88e;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px 0 7px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #132820 0%, #0c1b15 100%);
+  border: 1px solid rgba(244, 240, 230, .15);
+  box-shadow: 0 2px 0 #040b08, inset 0 1px 0 rgba(255, 255, 255, .06);
+  color: var(--silk);
+  font: 600 .67rem/1 var(--mono, ui-monospace, Menlo, monospace);
+  letter-spacing: .02em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform .1s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.pcb-trig-btn kbd {
+  display: inline-grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
+  font: 700 .6rem/1 var(--mono, ui-monospace, Menlo, monospace);
+  color: #06110c;
+  background: var(--sc);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--sc) 45%, transparent);
+}
+
+.pcb-trig-btn:hover {
+  border-color: var(--sc);
+  background: linear-gradient(180deg, #183429 0%, #0f221b 100%);
+}
+.pcb-trig-btn:active,
+.pcb-trig-btn.is-firing {
+  transform: translateY(1px);
+  border-color: var(--sc);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--sc) 35%, transparent);
+}
+
+.pcb-auto-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: rgba(244, 240, 230, .05);
+  border: 1px solid rgba(244, 240, 230, .16);
+  color: var(--silk-dim);
+  font: 700 .64rem/1 var(--mono, ui-monospace, Menlo, monospace);
+  letter-spacing: .1em;
+  cursor: pointer;
+  transition: border-color .18s, color .18s, background .18s;
+}
+.pcb-auto-btn .auto-led {
   width: 6px; height: 6px; border-radius: 50%;
-  background: #4ce896; box-shadow: 0 0 8px #4ce896;
+  background: rgba(244, 240, 230, .3);
+}
+.pcb-auto-btn[aria-pressed="true"] {
+  color: var(--emerald);
+  border-color: rgba(60, 232, 142, .42);
+  background: rgba(60, 232, 142, .08);
+}
+.pcb-auto-btn[aria-pressed="true"] .auto-led {
+  background: var(--emerald);
+  box-shadow: 0 0 8px var(--emerald);
 }
 
-.fleet-icon-btn {
-  width: 38px; height: 38px; border-radius: 50%;
+.pcb-util {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.pcb-icon-btn {
+  width: 34px; height: 34px;
+  border-radius: 7px;
   display: grid; place-items: center;
-  color: #f4f2eb; background: var(--pill-bg);
-  border: 1px solid var(--pill-border);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .22);
-  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-  cursor: pointer; transition: background .2s, border-color .2s, transform .16s;
+  color: var(--silk);
+  background: rgba(244, 240, 230, .06);
+  border: 1px solid rgba(244, 240, 230, .16);
+  cursor: pointer;
+  transition: background .18s, border-color .18s, color .18s;
 }
-.fleet-icon-btn svg { width: 17px; height: 17px; }
-.fleet-icon-btn:hover { background: rgba(20, 27, 34, .88); border-color: rgba(255, 255, 255, .28); transform: translateY(-1px); }
-
-.fleet-sound .wave { display: none; }
-.fleet.sound-on .fleet-sound .wave { display: inline; }
-.fleet.sound-on .fleet-sound .mute { display: none; }
-.fleet.sound-on .fleet-sound { color: #5ef2a5; border-color: rgba(94, 242, 165, .45); }
-
-.fleet button:focus-visible, .fleet a:focus-visible, .fleet-scrubber:focus-visible {
-  outline: 2px solid var(--accent); outline-offset: 2px;
+.pcb-icon-btn svg { width: 16px; height: 16px; }
+.pcb-icon-btn:hover {
+  background: rgba(244, 240, 230, .13);
+  border-color: var(--enig);
 }
 
-/* ---------- Optional Expandable Live Container Popover ---------- */
-.fleet-drawer {
-  position: absolute; top: calc(max(2.8vh, 22px) + 48px); right: max(3.2vw, 24px);
-  width: min(350px, 88vw); max-height: 56vh; overflow-y: auto;
-  background: rgba(12, 17, 22, .86);
-  color: #f4f2eb;
-  border: 1px solid rgba(255, 255, 255, .15); border-radius: 16px;
-  padding: 1rem 1.1rem;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, .48);
-  backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-  z-index: 5;
-}
-.fleet-drawer[hidden] { display: none; }
-.drawer-head {
-  font: 600 .64rem/1 var(--mono, ui-monospace, monospace); letter-spacing: .15em; text-transform: uppercase;
-  color: rgba(244, 242, 235, .56); padding-bottom: .65rem; border-bottom: 1px solid rgba(255, 255, 255, .1);
-}
-.fleet-drawer ul { list-style: none; margin: .7rem 0 0; padding: 0; display: grid; gap: .65rem; }
-.fleet-drawer li {
-  padding: .6rem .7rem; border-radius: 10px;
-  background: rgba(255, 255, 255, .04);
-}
-.fleet-drawer .row { display: flex; align-items: center; gap: .5rem; }
-.fleet-drawer .row i {
-  width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
-  background: #4ce896; box-shadow: 0 0 8px #4ce896;
-}
-.fleet-drawer .s-down .row i { background: #eb5e42; box-shadow: 0 0 8px #eb5e42; }
-.fleet-drawer code { font: 600 .78rem/1.2 var(--mono, ui-monospace, monospace); color: #fff; background: none; padding: 0; }
-.fleet-drawer a {
-  margin-left: auto; font: 600 .64rem/1 var(--mono, ui-monospace, monospace);
-  color: var(--accent); text-decoration: none;
-  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
-  border-radius: 999px; padding: 3px 8px;
-}
-.fleet-drawer .meta {
-  font: 500 .64rem/1.3 var(--mono, ui-monospace, monospace);
-  color: rgba(244, 242, 235, .6); margin: .32rem 0 .25rem 1.0rem;
-}
-.fleet-drawer p {
-  font-size: .78rem; line-height: 1.42; color: rgba(244, 242, 235, .82); margin: 0 0 0 1.0rem;
+.pcb-sound .wave { display: none; }
+.fleet.sound-on .pcb-sound .wave { display: inline; }
+.fleet.sound-on .pcb-sound .mute { display: none; }
+.fleet.sound-on .pcb-sound {
+  color: var(--emerald);
+  border-color: rgba(60, 232, 142, .45);
 }
 
-/* ---------- Bottom Interactive Timeline Dock ---------- */
-.fleet-bottom {
-  position: absolute; left: 50%; bottom: max(2.2vh, 16px);
-  transform: translate3d(-50%, 10px, 0);
-  width: min(1080px, 94vw);
-  display: grid; gap: .55rem; justify-items: center;
+/* ---------- Main Split Workspace: Left KiCad PCB + Right Datasheet/Logic ---------- */
+.pcb-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(270px, 22.5vw, 340px);
+  gap: 12px;
+  min-height: 0;
+}
+
+/* Left KiCad Soldermask Board */
+.pcb-board {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  padding: 24px 18px 22px;
+  border-radius: 12px;
+  background-color: var(--soldermask);
+  background-image:
+    radial-gradient(rgba(214, 184, 112, .13) 1px, transparent 1px),
+    linear-gradient(rgba(127, 178, 145, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(127, 178, 145, .035) 1px, transparent 1px);
+  background-size: 18px 18px, 72px 72px, 72px 72px;
+  border: 1.5px solid rgba(232, 163, 61, .30);
+  box-shadow:
+    inset 0 0 0 4px rgba(7, 23, 18, .9),
+    inset 0 0 0 5px rgba(232, 163, 61, .12),
+    inset 0 0 60px rgba(0, 0, 0, .45),
+    0 14px 36px rgba(0, 0, 0, .35);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pcb-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  opacity: 0; transition: opacity .5s ease .3s, transform .5s ease .3s;
-}
-.fleet.ready .fleet-bottom { opacity: 1; transform: translate3d(-50%, 0, 0); }
-
-.fleet-Cue {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem 1.4rem;
-  font: 600 .63rem/1.2 var(--mono, ui-monospace, monospace); letter-spacing: .07em; text-transform: uppercase;
-  color: var(--ink-sub); text-shadow: var(--shadow-txt);
+  z-index: 1;
 }
 
-.fleet-dock {
-  pointer-events: auto;
-  display: flex; align-items: center; gap: .5rem; max-width: 100%;
-  padding: 6px 8px; border-radius: 999px;
-  background: rgba(12, 17, 22, .78);
-  border: 1px solid rgba(255, 255, 255, .14);
-  box-shadow: 0 18px 48px rgba(0, 0, 0, .38);
-  backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%);
+/* Silkscreen corner fiducials */
+.pcb-fid {
+  position: absolute;
+  font: 600 .54rem/1 var(--mono, ui-monospace, Menlo, monospace);
+  letter-spacing: .14em;
+  color: rgba(232, 163, 61, .48);
+  pointer-events: none;
+  z-index: 2;
+}
+.pcb-fid-tl { top: 8px; left: 12px; }
+.pcb-fid-tr { top: 8px; right: 12px; }
+.pcb-fid-bl { bottom: 7px; left: 12px; }
+.pcb-fid-br { bottom: 7px; right: 12px; }
+
+.pcb-columns {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns:
+    minmax(0, .72fr) minmax(0, .86fr) minmax(0, 1fr) minmax(0, 1.16fr) minmax(0, 1.16fr);
+  column-gap: clamp(20px, 2.2vw, 34px);
+}
+/* Wider copper gutters where the nginx fan-out and the backing-store buses run */
+.pcb-col:nth-child(4) { margin-left: clamp(18px, 2.6vw, 40px); }
+.pcb-col:nth-child(5) { margin-left: clamp(10px, 1.4vw, 22px); }
+
+.pcb-col {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
 }
 
-.fleet-play-btn {
-  display: inline-flex; align-items: center; gap: .42rem; flex-shrink: 0;
-  height: 36px; padding: 0 14px 0 11px; border-radius: 999px;
-  font: 700 .7rem/1 var(--mono, ui-monospace, monospace); letter-spacing: .06em; text-transform: uppercase;
-  color: #08110c; background: var(--accent); border: 0;
-  cursor: pointer; transition: filter .2s, transform .15s;
+.pcb-col-head {
+  font: 700 .56rem/1 var(--mono, ui-monospace, Menlo, monospace);
+  letter-spacing: .13em;
+  color: rgba(244, 240, 230, .52);
+  padding: 0 2px 6px;
+  margin-bottom: 6px;
+  border-bottom: 1px dashed rgba(232, 163, 61, .22);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.fleet-play-btn:hover { filter: brightness(1.1); }
-.fleet-play-btn svg { width: 14px; height: 14px; }
-.fleet-play-btn .pause-ic { display: none; }
-.fleet.is-playing .fleet-play-btn .play-ic { display: none; }
-.fleet.is-playing .fleet-play-btn .pause-ic { display: inline; }
-
-.fleet-timeline-wrap {
-  display: flex; flex-direction: column; gap: 4px; min-width: 0;
-}
-
-.fleet-chapters {
-  list-style: none; margin: 0; padding: 0;
-  display: flex; gap: .18rem; overflow-x: auto; scrollbar-width: none;
-}
-.fleet-chapters::-webkit-scrollbar { display: none; }
-.fleet-chapters button {
-  --c: #39c97e;
-  display: inline-flex; align-items: center; gap: .36rem; white-space: nowrap;
-  font: 500 .68rem/1 var(--mono, ui-monospace, monospace); letter-spacing: .03em;
-  color: rgba(244, 242, 235, .68); background: transparent;
-  border: 0; border-radius: 999px;
-  padding: .46rem .68rem; cursor: pointer;
-  transition: color .2s, background .2s;
-}
-.fleet-chapters button .num { color: var(--c); font-weight: 700; font-size: .62rem; }
-.fleet-chapters button:hover { color: #fff; background: rgba(255, 255, 255, .08); }
-.fleet-chapters button.on {
-  color: #fff; font-weight: 600;
-  background: rgba(255, 255, 255, .14);
+.pcb-col-head span {
+  color: var(--enig);
+  margin-right: 3px;
 }
 
-.fleet-scrubber {
-  padding: 3px 8px 2px; cursor: ew-resize;
-}
-.fleet-scrubber-track {
-  height: 3px; border-radius: 3px;
-  background: rgba(255, 255, 255, .14); overflow: hidden;
-}
-.fleet-scrubber-fill {
-  display: block; width: 100%; height: 100%;
-  background: var(--accent);
-  transform-origin: left center; transform: scaleX(0);
+.pcb-col-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
 }
 
-@media (max-width: 820px) {
-  .fleet-top { top: 14px; left: 14px; right: 14px; }
-  .fleet-title { font-size: 1.95rem; }
-  .fleet-caption { font-size: .82rem; max-width: 34ch; }
-  .fleet-source, .fleet-host-summary { display: none; }
-  .fleet-inspect-label { display: none; }
-  .fleet-inspect-btn { padding: 0 11px; }
-  .fleet-inspect-btn::after { content: 'Stats'; }
-  .fleet-chapters button .lbl { display: none; }
-  .fleet-chapters button { padding: .45rem .58rem; }
+/* Dense 10-chip stages distribute all 10 IC packages evenly top-to-bottom */
+.pcb-col.is-dense .pcb-col-body {
+  justify-content: stretch;
+}
+.pcb-col.is-dense .pcb-group {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3px;
+}
+
+.pcb-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Keep Pi-hole + ⏚ GND positioned above the bottom CI/CD underpass rail */
+.pcb-group.is-shunt-pair {
+  gap: 28px;
+  margin-bottom: 22%;
+}
+
+/* Position nginx-proxy in upper-center and actions-runner on the lower CI/CD rail */
+.pcb-col:nth-child(3) .pcb-col-body {
+  justify-content: space-around;
+  padding: 12% 0 4%;
+}
+
+/* ---------- Individual IC Chip Package ---------- */
+.ic-chip {
+  --bus: #89c997;
+  --pulse: #4ce896;
+  position: relative;
+  width: 100%;
+  height: clamp(30px, 4.2vh, 39px);
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #121e1a 0%, #0b1411 100%);
+  border: 1px solid rgba(244, 240, 230, .17);
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, .42),
+    inset 0 1px 0 rgba(255, 255, 255, .05);
+  color: var(--silk);
+  font-family: var(--mono, ui-monospace, Menlo, monospace);
+  cursor: pointer;
+  text-align: left;
+  min-width: 0;
+  transition: border-color .16s ease, background .16s ease, box-shadow .16s ease, opacity .18s ease, transform .12s ease;
+}
+
+/* Subtle IC package notch on left edge & gold ENIG pin pads */
+.ic-pin {
+  position: absolute;
+  top: 50%;
+  width: 4px;
+  height: 9px;
+  transform: translateY(-50%);
+  background: linear-gradient(180deg, #f3be5c, #b97d22);
+  border-radius: 1px;
+  pointer-events: none;
+}
+.ic-pin-l { left: -2.5px; }
+.ic-pin-r { right: -2.5px; }
+
+.ic-chip.is-jack {
+  height: 46px;
+  border-color: rgba(232, 163, 61, .52);
+  background: linear-gradient(180deg, #1b281d 0%, #101912 100%);
+}
+.ic-chip.is-jack .ic-pin-l { display: none; }
+
+.ic-chip.is-sinkhole {
+  border-style: dashed;
+  border-color: rgba(242, 95, 76, .55);
+  background: linear-gradient(180deg, #211111 0%, #140a0a 100%);
+}
+.ic-chip.is-sinkhole .ic-pin-l,
+.ic-chip.is-sinkhole .ic-pin-r { display: none; }
+
+.ic-ref {
+  font-size: .56rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--bus);
+  flex-shrink: 0;
+}
+
+.ic-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--emerald);
+  box-shadow: 0 0 6px var(--emerald);
+}
+.ic-led.is-gold {
+  background: var(--enig);
+  box-shadow: 0 0 7px var(--enig);
+}
+.ic-led.is-gnd {
+  background: var(--crimson);
+  box-shadow: 0 0 7px var(--crimson);
+}
+.ic-led.is-down {
+  background: #888;
+  box-shadow: none;
+}
+
+.ic-name {
+  font-size: .68rem;
+  font-weight: 600;
+  color: var(--silk);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+}
+
+.ic-mib {
+  font-size: .56rem;
+  font-weight: 600;
+  color: rgba(244, 240, 230, .54);
+  background: rgba(255, 255, 255, .045);
+  padding: 2px 5px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.ic-chip:hover,
+.ic-chip.is-selected {
+  border-color: var(--bus);
+  background: linear-gradient(180deg, #192d25 0%, #101f19 100%);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--bus) 45%, transparent),
+    0 4px 14px rgba(0, 0, 0, .5);
+}
+
+.ic-chip.is-related {
+  border-color: color-mix(in srgb, var(--enig) 75%, white);
+}
+
+.ic-chip.is-dimmed {
+  opacity: .38;
+}
+
+.ic-chip.is-pulsing {
+  border-color: var(--pulse);
+  box-shadow:
+    0 0 14px color-mix(in srgb, var(--pulse) 55%, transparent),
+    inset 0 0 10px color-mix(in srgb, var(--pulse) 22%, transparent);
+}
+
+/* ---------- Right Sidebar: IC Datasheet & Live Logic Analyzer ---------- */
+.pcb-sidebar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  gap: 10px;
+  min-height: 0;
+}
+
+.ic-sheet {
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(10, 28, 22, .9);
+  border: 1px solid rgba(232, 163, 61, .24);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .28);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ic-sheet-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ic-sheet-bus {
+  font: 700 .58rem/1 var(--mono, ui-monospace, Menlo, monospace);
+  letter-spacing: .13em;
+  color: var(--bus, var(--enig));
+}
+
+.ic-sheet-status {
+  font: 700 .55rem/1 var(--mono, ui-monospace, Menlo, monospace);
+  letter-spacing: .1em;
+  padding: 3px 7px;
+  border-radius: 4px;
+}
+.ic-sheet-status.st-ok {
+  color: var(--emerald);
+  background: rgba(60, 232, 142, .11);
+  border: 1px solid rgba(60, 232, 142, .32);
+}
+.ic-sheet-status.st-drop {
+  color: var(--crimson);
+  background: rgba(242, 95, 76, .13);
+  border: 1px solid rgba(242, 95, 76, .36);
+}
+.ic-sheet-status.st-gold {
+  color: var(--enig);
+  background: rgba(232, 163, 61, .13);
+  border: 1px solid rgba(232, 163, 61, .36);
+}
+.ic-sheet-status.st-down {
+  color: #ccc;
+  background: rgba(255, 255, 255, .08);
+}
+
+.ic-sheet-name {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.15;
+}
+.ic-sheet-name code {
+  font-family: var(--mono, ui-monospace, Menlo, monospace);
+  font-weight: 700;
+  color: #fff;
+  background: none;
+  padding: 0;
+}
+
+.ic-specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.ic-specs > div {
+  padding: 6px 7px;
+  border-radius: 6px;
+  background: rgba(5, 15, 11, .65);
+  border: 1px solid rgba(244, 240, 230, .09);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ic-specs span {
+  font: 700 .52rem/1 var(--mono, ui-monospace, Menlo, monospace);
+  letter-spacing: .1em;
+  color: var(--silk-muted);
+}
+.ic-specs strong {
+  font: 700 .76rem/1.15 var(--mono, ui-monospace, Menlo, monospace);
+  color: var(--silk);
+}
+.ic-specs small {
+  font: 500 .54rem/1.1 var(--mono, ui-monospace, Menlo, monospace);
+  color: var(--silk-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ic-route {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 5px;
+  background: rgba(232, 163, 61, .07);
+  border: 1px solid rgba(232, 163, 61, .18);
+  min-width: 0;
+}
+.ic-route span {
+  font: 700 .52rem/1 var(--mono, ui-monospace, Menlo, monospace);
+  letter-spacing: .1em;
+  color: var(--enig);
+  flex-shrink: 0;
+}
+.ic-route code {
+  background: none;
+  padding: 0;
+  border: 0;
+  font: 500 .61rem/1.2 var(--mono, ui-monospace, Menlo, monospace);
+  color: var(--silk-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ic-desc {
+  margin: 0;
+  font-size: .76rem;
+  line-height: 1.42;
+  color: rgba(244, 240, 230, .82);
+  user-select: text;
+}
+
+.ic-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.ic-act-btn {
+  --bus: #3ce88e;
+  height: 29px;
+  padding: 0 11px;
+  border-radius: 6px;
+  font: 700 .63rem/1 var(--mono, ui-monospace, Menlo, monospace);
+  letter-spacing: .04em;
+  color: #06120d;
+  background: var(--bus);
+  border: 0;
+  cursor: pointer;
+  transition: filter .16s, transform .1s;
+}
+.ic-act-btn:hover { filter: brightness(1.1); }
+.ic-act-btn:active { transform: translateY(1px); }
+
+.ic-repo-link {
+  margin-left: auto;
+  font: 600 .63rem/1 var(--mono, ui-monospace, Menlo, monospace);
+  color: var(--enig);
+  text-decoration: none;
+  padding: 6px 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(232, 163, 61, .35);
+  transition: background .16s, border-color .16s;
+}
+.ic-repo-link:hover {
+  background: rgba(232, 163, 61, .12);
+  border-color: var(--enig);
+}
+
+/* Live Packet Logic-Analyzer Log */
+.logic-panel {
+  min-height: 0;
+  border-radius: 10px;
+  background: rgba(7, 19, 15, .92);
+  border: 1px solid rgba(244, 240, 230, .14);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.logic-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, .03);
+  border-bottom: 1px solid rgba(244, 240, 230, .1);
+}
+
+.logic-title {
+  font: 700 .56rem/1 var(--mono, ui-monospace, Menlo, monospace);
+  letter-spacing: .13em;
+  color: var(--silk-dim);
+}
+
+.logic-counters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 .56rem/1 var(--mono, ui-monospace, Menlo, monospace);
+}
+.cnt-pass { color: rgba(60, 232, 142, .85); }
+.cnt-pass b { color: var(--emerald); }
+.cnt-drop { color: rgba(242, 95, 76, .85); }
+.cnt-drop b { color: var(--crimson); }
+
+.logic-list {
+  list-style: none;
+  margin: 0;
+  padding: 7px 10px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font: 500 .61rem/1.35 var(--mono, ui-monospace, Menlo, monospace);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(232, 163, 61, .3) transparent;
+}
+
+.logic-list li {
+  display: grid;
+  grid-template-columns: auto 38px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 6px;
+  padding: 3px 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, .02);
+}
+
+.logic-list time {
+  color: rgba(244, 240, 230, .38);
+  font-size: .56rem;
+}
+
+.logic-list .l-tag {
+  --tc: #3ce88e;
+  display: inline-block;
+  text-align: center;
+  font-weight: 700;
+  font-size: .54rem;
+  padding: 1px 4px;
+  border-radius: 3px;
+  color: var(--tc);
+  background: color-mix(in srgb, var(--tc) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--tc) 36%, transparent);
+}
+
+.logic-list .l-msg {
+  color: rgba(244, 240, 230, .86);
+  word-break: break-word;
+}
+
+/* ---------- Bottom Bar: "The 3.7 GiB Miracle" Physical DDR4 SODIMM Wafer ---------- */
+.ram-wafer {
+  padding: 8px 14px 10px;
+  border-radius: 10px;
+  background: rgba(10, 28, 22, .9);
+  border: 1px solid rgba(232, 163, 61, .25);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wafer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.wafer-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wafer-kicker {
+  font: 700 .6rem/1 var(--mono, ui-monospace, Menlo, monospace);
+  letter-spacing: .13em;
+  color: var(--enig);
+}
+
+.wafer-summary {
+  font: 600 .6rem/1 var(--mono, ui-monospace, Menlo, monospace);
+  letter-spacing: .06em;
+  color: var(--silk-dim);
+}
+
+.wafer-readout {
+  font: 600 .6rem/1 var(--mono, ui-monospace, Menlo, monospace);
+  letter-spacing: .04em;
+  color: var(--emerald);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.wafer-stick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: #06120e;
+  border: 1px solid rgba(232, 163, 61, .35);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, .6);
+}
+
+.wafer-notch {
+  width: 6px;
+  height: 14px;
+  border-radius: 3px;
+  background: rgba(232, 163, 61, .35);
+  flex-shrink: 0;
+}
+
+.wafer-track {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  margin: 0 5px;
+  display: flex;
+  gap: 2px;
+  align-items: stretch;
+}
+
+.wafer-seg {
+  --seg: #3ce88e;
+  flex-basis: 0;
+  min-width: 5px;
+  padding: 0 4px;
+  border: 1px solid color-mix(in srgb, var(--seg) 55%, #000);
+  border-radius: 3px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--seg) 68%, #071712) 0%,
+    color-mix(in srgb, var(--seg) 38%, #071712) 100%
+  );
+  color: #06120c;
+  font: 700 .55rem/1 var(--mono, ui-monospace, Menlo, monospace);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform .14s ease, filter .14s ease, box-shadow .14s ease;
+}
+
+.wafer-seg span {
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .75);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wafer-seg:hover,
+.wafer-seg.is-hi {
+  transform: scaleY(1.16);
+  filter: brightness(1.22);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--seg) 70%, transparent);
+  z-index: 2;
+}
+
+.wafer-seg.is-system {
+  cursor: default;
+  border-color: rgba(127, 168, 135, .32);
+  background: rgba(127, 168, 135, .18);
+}
+.wafer-seg.is-system span {
+  color: rgba(244, 240, 230, .72);
+  font-weight: 600;
+}
+
+.wafer-seg.is-free {
+  cursor: default;
+  border-style: dashed;
+  border-color: rgba(232, 163, 61, .28);
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(232, 163, 61, .05),
+    rgba(232, 163, 61, .05) 5px,
+    rgba(0, 0, 0, .15) 5px,
+    rgba(0, 0, 0, .15) 10px
+  );
+}
+.wafer-seg.is-free span {
+  color: rgba(232, 163, 61, .78);
+  font-weight: 600;
+}
+
+/* ---------- Responsive Tablet & Mobile Layout ---------- */
+@media (max-width: 1360px) {
+  .ic-chip { padding: 0 6px; gap: 4px; }
+  .ic-name { font-size: .64rem; }
+  .ic-mib { padding: 2px 4px; }
+}
+
+@media (max-width: 1120px) {
+  .pcb-top {
+    flex-wrap: wrap;
+  }
+  .pcb-triggers {
+    order: 3;
+    width: 100%;
+  }
+}
+
+.pcb-pan-hint { display: none; }
+
+@media (max-width: 960px) {
+  .pcb-rev { white-space: normal; line-height: 1.35; }
+  .pcb-pan-hint {
+    display: block;
+    margin: 0;
+    font: 600 .6rem/1 var(--mono, ui-monospace, Menlo, monospace);
+    letter-spacing: .08em;
+    color: var(--enig);
+    position: sticky;
+    left: 0;
+  }
+  .fleet {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 10px 10px 16px;
+  }
+
+  .pcb-trig-btn {
+    height: 30px;
+    padding: 0 8px 0 6px;
+    font-size: .62rem;
+  }
+
+  .pcb-workspace {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    overflow-x: auto;
+    gap: 10px;
+  }
+
+  /* Keep full 5-stage KiCad schematic crisp and horizontally pannable on phones */
+  .pcb-board {
+    min-width: 960px;
+    min-height: 520px;
+    flex: none;
+  }
+
+  .pcb-sidebar {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .logic-panel {
+    max-height: 210px;
+  }
+
+  .wafer-seg.is-system span,
+  .wafer-seg.is-free span {
+    font-size: .5rem;
+  }
 }
